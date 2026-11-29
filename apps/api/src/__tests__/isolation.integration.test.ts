@@ -193,13 +193,14 @@ describe('water and weight logs (no per-id endpoints: list scoping is the whole 
 });
 
 describe('training plans (per-user /current; no by-id endpoint exists)', () => {
-  it("A generates a plan; B's /plans/current stays 404", async () => {
+  it("A generates a plan; B's /plans/current stays empty", async () => {
     const gen = await request(app).post(`${base}/plans/generate`).set(auth(userA)).send({});
     expect(gen.status).toBe(201);
     expect(gen.body.plan.userId).toBe(userA.id);
 
     const current = await request(app).get(`${base}/plans/current`).set(auth(userB));
-    expectNotFound(current);
+    expect(current.status).toBe(200);
+    expect(current.body.plan).toBeNull();
   });
 });
 

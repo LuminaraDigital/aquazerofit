@@ -9,9 +9,15 @@
  * renders this instead — it names what is missing, why it is needed, and how
  * long it takes to supply.
  */
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api } from '../../lib/api';
+import { queryKeys } from '../../lib/queries';
 import { AppHeader } from '../../components/ui/AppHeader';
 import { GlassCard } from '../../components/ui/GlassCard';
+import { useToast } from '../../components/ui/Toast';
+import { newIdempotencyKey, todayLocalDate } from '../dashboard/lib';
 
 /** Deep-link to the essentials form that returns the user to where they were. */
 export function setupHref(returnTo?: string): string {
@@ -50,7 +56,7 @@ export function TargetsNotSetCard({ returnTo }: { returnTo?: string }) {
         Set up my targets
       </Link>
       <p className="text-xs text-on-surface-variant text-center mt-2">
-        Five questions, about thirty seconds.
+        Six questions, about thirty seconds.
       </p>
     </GlassCard>
   );
@@ -61,6 +67,65 @@ export function TargetsNotSetCard({ returnTo }: { returnTo?: string }) {
  * logs against a target (nutrition, progress). Rendered inside the app shell so
  * the bottom nav survives: this is a missing prerequisite, not a dead end.
  */
+
+const WATER_GLASS_ML = 250;
+
+/**
+ * Logging still works before targets exist. The nutrition tab used to show
+ * only the setup card, which made it a dead end even though capture and
+ * water-logs do not need a calorie target.
+ */
+function NutritionLogActions() {
+  const queryClient = useQueryClient();
+  const { show } = useToast();
+  const [busy, setBusy] = useState(false);
+  const logWater = useMutation({
+    mutationFn: () =>
+      api('/water-logs', {
+        method: 'POST',
+        body: { amountMl: WATER_GLASS_ML, localDate: todayLocalDate() },
+        idempotencyKey: newIdempotencyKey(),
+      }),
+    onMutate: () => setBusy(true),
+    onSuccess: () => {
+      show('Water logged. Set your targets whenever you are ready to see what is left today.');
+    },
+    onError: () => {
+      show('Could not log water. Please try again.');
+    },
+    onSettled: () => {
+      setBusy(false);
+      void queryClient.invalidateQueries({ queryKey: ['nutrition'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.progress });
+    },
+  });
+
+  return (
+    <div className="mt-4 flex flex-col gap-2" aria-label="Log food or water">
+      <Link
+        to="/nutrition/capture"
+        className="w-full min-h-[52px] rounded-xl border border-primary/60 bg-transparent font-heading font-semibold uppercase tracking-[0.04em] text-sm text-primary transition-transform duration-100 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary flex items-center justify-center gap-2 px-6"
+      >
+        <span className="material-symbols-outlined text-base" aria-hidden="true">
+          photo_camera
+        </span>
+        Scan your meal
+      </Link>
+      <button
+        type="button"
+        onClick={() => logWater.mutate()}
+        disabled={busy || logWater.isPending}
+        className="w-full min-h-[52px] rounded-xl border border-primary/60 bg-transparent font-heading font-semibold uppercase tracking-[0.04em] text-sm text-primary transition-transform duration-100 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary flex items-center justify-center gap-2 px-6 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <span className="material-symbols-outlined text-base" aria-hidden="true">
+          water_drop
+        </span>
+        Log a glass of water
+      </button>
+    </div>
+  );
+}
+
 export function TargetsNotSetScreen({ title, back = false }: { title: string; back?: boolean }) {
   const location = useLocation();
   return (
@@ -68,6 +133,7 @@ export function TargetsNotSetScreen({ title, back = false }: { title: string; ba
       <AppHeader title={title} back={back} />
       <main className="px-container-margin pt-6 pb-8">
         <TargetsNotSetCard returnTo={`${location.pathname}${location.search}`} />
+        {title === 'Nutrition' && <NutritionLogActions />}
         <p className="text-xs text-on-surface-variant/60 text-center mt-6 leading-relaxed">
           Everything you log is kept - it just has nothing to be measured against yet.
         </p>

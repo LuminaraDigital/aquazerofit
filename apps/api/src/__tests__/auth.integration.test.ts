@@ -264,9 +264,9 @@ describe('refresh-token cookie (FE-01)', () => {
     expect(res.body.accessToken).toBeTypeOf('string');
   });
 
-  it('refresh with neither body nor cookie is rejected', async () => {
+  it('refresh with neither body nor cookie is a quiet miss, not a 401', async () => {
     const res = await request(app).post(`${base}/auth/refresh`).send({});
-    expect(res.status).toBe(401);
+    expect(res.status).toBe(204);
   });
 
   it('logout clears the cookie (expired date / Max-Age=0)', async () => {

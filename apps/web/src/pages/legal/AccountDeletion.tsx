@@ -77,14 +77,14 @@ export default function AccountDeletionPage() {
         <List
           items={[
             <>
-              <Link to="/sign-in" className="text-primary hover:text-secondary">
+              <Link to="/sign-in" className="text-primary hover:text-secondary underline underline-offset-2">
                 Sign in
               </Link>{' '}
               with your email address and password.
             </>,
             <>
               Open{' '}
-              <Link to="/settings" className="text-primary hover:text-secondary">
+              <Link to="/settings" className="text-primary hover:text-secondary underline underline-offset-2">
                 Settings
               </Link>{' '}
               and scroll to the account section.
@@ -174,7 +174,7 @@ export default function AccountDeletionPage() {
         <P>
           The full retention table, including the periods that apply while your account is still
           open, is in the{' '}
-          <Link to="/privacy#retention" className="text-primary hover:text-secondary">
+          <Link to="/privacy#retention" className="text-primary hover:text-secondary underline underline-offset-2">
             privacy notice
           </Link>
           .
@@ -197,7 +197,7 @@ export default function AccountDeletionPage() {
         <P>
           Deletion requires proof that the account is yours, which is what signing in is. If you
           have forgotten your password, use the reset link on the{' '}
-          <Link to="/sign-in" className="text-primary hover:text-secondary">
+          <Link to="/sign-in" className="text-primary hover:text-secondary underline underline-offset-2">
             sign-in page
           </Link>{' '}
           - a reset restores access, and the deletion control is then where this page says it is.
@@ -205,7 +205,7 @@ export default function AccountDeletionPage() {
         <P>
           If you cannot get back in at all, write to{' '}
           <Fact name="privacyEmail" hint="privacy contact" /> from the address on the account. The{' '}
-          <Link to="/support" className="text-primary hover:text-secondary">
+          <Link to="/support" className="text-primary hover:text-secondary underline underline-offset-2">
             support page
           </Link>{' '}
           covers everything else.

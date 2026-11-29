@@ -114,6 +114,7 @@ function WelcomeInner() {
             ref={carouselRef}
             onScroll={onScroll}
             className="flex overflow-x-auto w-full snap-x snap-mandatory no-scrollbar"
+            tabIndex={0}
             aria-roledescription="carousel"
             aria-label="AquaZeroFit highlights"
           >
@@ -191,7 +192,7 @@ function WelcomeInner() {
               Continue with Telegram
             </SecondaryButton>
           )}
-          <p className="text-center text-[11px] text-on-surface-variant/40 uppercase tracking-widest pt-1">
+          <p className="text-center text-[11px] text-on-surface-variant uppercase tracking-widest pt-1">
             General wellness support only
           </p>
         </div>

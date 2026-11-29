@@ -398,7 +398,7 @@ export default function PrivacyPage({ googlePlay = false }: { googlePlay?: boole
             href="https://www.oaic.gov.au"
             target="_blank"
             rel="noreferrer noopener"
-            className="text-primary hover:text-secondary"
+            className="text-primary hover:text-secondary underline underline-offset-2"
           >
             oaic.gov.au
           </a>
@@ -409,7 +409,7 @@ export default function PrivacyPage({ googlePlay = false }: { googlePlay?: boole
           photographs still on disk are erased. Only the anonymised ledger and audit entries remain,
           and they no longer point at you. Step-by-step instructions, including how to delete your
           account from a browser without the app, are on the{' '}
-          <Link to="/account/deletion" className="text-primary hover:text-secondary">
+          <Link to="/account/deletion" className="text-primary hover:text-secondary underline underline-offset-2">
             account deletion page
           </Link>
           .
@@ -425,7 +425,7 @@ export default function PrivacyPage({ googlePlay = false }: { googlePlay?: boole
         </P>
         <P>
           The{' '}
-          <Link to="/safety" className="text-primary hover:text-secondary">
+          <Link to="/safety" className="text-primary hover:text-secondary underline underline-offset-2">
             safety page
           </Link>{' '}
           sets out the specifics, and the source is public if you would rather read the code than
@@ -451,7 +451,7 @@ export default function PrivacyPage({ googlePlay = false }: { googlePlay?: boole
         </P>
         <P>
           Privacy requests: <Fact name="privacyEmail" hint="privacy contact" />. General help:{' '}
-          <Link to="/support" className="text-primary hover:text-secondary">
+          <Link to="/support" className="text-primary hover:text-secondary underline underline-offset-2">
             the support page
           </Link>
           . Security vulnerabilities should go through{' '}
@@ -459,7 +459,7 @@ export default function PrivacyPage({ googlePlay = false }: { googlePlay?: boole
             href={`${SOURCE_CODE_URL}/blob/main/SECURITY.md`}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-primary hover:text-secondary"
+            className="text-primary hover:text-secondary underline underline-offset-2"
           >
             private vulnerability reporting
           </a>{' '}

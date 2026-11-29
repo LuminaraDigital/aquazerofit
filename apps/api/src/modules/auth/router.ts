@@ -90,7 +90,13 @@ authRouter.post(
 authRouter.post('/refresh', asyncHandler(async (req, res) => {
   const { refreshToken } = refreshSchema.parse(req.body ?? {});
   const token = resolveRefreshToken(req, refreshToken);
-  if (!token) throw new AppError('AUTH_INVALID', 'Refresh token required');
+  // No cookie and no body token is a normal logged-out probe (the web
+  // restores a session on every front-door visit). 401 made the browser
+  // log a failure on every marketing page view. An invalid token still 401s.
+  if (!token) {
+    res.status(204).end();
+    return;
+  }
   sendAuth(req, res, await refresh(token, clientIpForRateLimit(req)));
 }));
 

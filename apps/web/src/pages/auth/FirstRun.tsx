@@ -102,7 +102,7 @@ export default function FirstRun() {
           </ul>
         </section>
 
-        <p className="text-center text-[11px] text-on-surface-variant/40 uppercase tracking-widest mb-8">
+        <p className="text-center text-[11px] text-on-surface-variant uppercase tracking-widest mb-8">
           General wellness support only
         </p>
       </main>

@@ -181,7 +181,7 @@ export default function CoachSelect() {
                       </p>
 
                       {unlocked && entitlement && entitlement.bondXp > 0 && (
-                        <p className="text-[11px] text-on-surface-variant/60 mt-1.5 tabular-nums">
+                        <p className="text-[11px] text-on-surface-variant mt-1.5 tabular-nums">
                           Bond {bondLevelForXp(entitlement.bondXp)} ·{' '}
                           {entitlement.bondXp.toLocaleString()} XP together
                         </p>
@@ -219,7 +219,7 @@ export default function CoachSelect() {
               })}
             </div>
 
-            <p className="text-xs text-on-surface-variant/60 mt-5 leading-relaxed">
+            <p className="text-xs text-on-surface-variant mt-5 leading-relaxed">
               Coaches change the tone, never the advice. Calorie targets, allergen filtering and
               every safety boundary are computed the same way whoever is in your corner.
             </p>

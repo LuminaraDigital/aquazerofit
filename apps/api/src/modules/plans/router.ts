@@ -5,7 +5,7 @@
 import { Router } from 'express';
 import { generatePlanSchema } from '@aquazerofit/shared';
 import { requireAuth, userIdOf } from '../../platform/auth';
-import { AppError, asyncHandler } from '../../platform/errors';
+import { asyncHandler } from '../../platform/errors';
 import { todayFor } from '../../platform/dates';
 import { assertLaneAllowed } from '../ai/tierPolicy';
 import { getUser } from '../ai/util';
@@ -16,11 +16,10 @@ export const plansRouter = Router();
 plansRouter.use(requireAuth);
 
 plansRouter.get('/current', (req, res) => {
+  // An empty plan is a first-class state, not a missing resource. 404 made
+  // the browser log an error on a normal new account.
   const plan = getCurrentPlan(userIdOf(req));
-  if (!plan) {
-    throw new AppError('NOT_FOUND', 'No active training plan yet — generate one to get started');
-  }
-  res.json({ plan });
+  res.json({ plan: plan ?? null });
 });
 
 /**

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fit.aquazero.app.core.data.AccountRepository
+import fit.aquazero.app.core.ui.givenNameForGreeting
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,7 +37,7 @@ class FirstRunViewModel @Inject constructor(
             accountRepository.refreshMe()
             accountRepository.user().collect { user ->
                 _uiState.value = FirstRunUiState(
-                    firstName = user?.displayName?.trim()?.substringBefore(' ')?.ifBlank { null },
+                    firstName = givenNameForGreeting(user?.displayName, user?.email),
                 )
             }
         }

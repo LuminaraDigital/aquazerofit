@@ -25,7 +25,7 @@ const ANSWERS: Answer[] = [
         Check the figures in your wellness profile first: height, weight, activity level and goal
         all move the number. If your target looks higher than you expected, it may have been clamped
         to the calorie floor, in which case the app shows an advisory beside it. The{' '}
-        <Link to="/features#targets" className="text-primary hover:text-secondary">
+        <Link to="/features#targets" className="text-primary hover:text-secondary underline underline-offset-2">
           formulas and constants
         </Link>{' '}
         are published, so you can recompute it by hand and see where the difference is.
@@ -39,7 +39,7 @@ const ANSWERS: Answer[] = [
         It refuses anything clinical, anything below the safety floors, legal and financial
         questions, and crisis conversations. It is tuned to over-block rather than under-block, so
         it occasionally declines something harmless.{' '}
-        <Link to="/aqua-coach#guardrails" className="text-primary hover:text-secondary">
+        <Link to="/aqua-coach#guardrails" className="text-primary hover:text-secondary underline underline-offset-2">
           The published categories
         </Link>{' '}
         show exactly what falls where. Rephrasing a genuinely in-scope question usually works.
@@ -73,7 +73,7 @@ const ANSWERS: Answer[] = [
       <>
         Email the support address below, or in Telegram send /paysupport to the bot. Say which
         account paid and what you bought. The{' '}
-        <Link to="/refund" className="text-primary hover:text-secondary">
+        <Link to="/refund" className="text-primary hover:text-secondary underline underline-offset-2">
           refund page
         </Link>{' '}
         sets out the same steps. Sending the message does not reverse the charge by itself.
@@ -88,11 +88,11 @@ const ANSWERS: Answer[] = [
         erased after a 30-day grace period, or immediately if you confirm the request a second time.
         Ledger and audit records are kept anonymised. You can also do it from any browser, without
         the app:{' '}
-        <Link to="/account/deletion" className="text-primary hover:text-secondary">
+        <Link to="/account/deletion" className="text-primary hover:text-secondary underline underline-offset-2">
           how to delete your account
         </Link>
         .{' '}
-        <Link to="/privacy#retention" className="text-primary hover:text-secondary">
+        <Link to="/privacy#retention" className="text-primary hover:text-secondary underline underline-offset-2">
           What is kept, and for how long
         </Link>
         .

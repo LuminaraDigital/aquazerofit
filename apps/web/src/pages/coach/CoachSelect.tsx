@@ -78,7 +78,7 @@ export default function CoachSelect() {
         // client's optimism about a payment it did not process.
         await roster.refetch();
       } else if (status === 'pending') {
-        toast.show('Payment is still processing — your coach will appear shortly.');
+        toast.show('Payment is still processing - your coach will appear shortly.');
       } else if (status === 'failed') {
         toast.show('That purchase could not be completed.');
       }
@@ -120,7 +120,7 @@ export default function CoachSelect() {
             <GlassCard className="p-card-padding mb-5">
               <LevelBar experience={roster.data.experience} />
               <p className="text-xs text-on-surface-variant mt-2.5 leading-relaxed">
-                You earn XP for logging, training, hydrating and resting — never for eating less.
+                You earn XP for logging, training, hydrating and resting - never for eating less.
               </p>
             </GlassCard>
 
@@ -181,7 +181,7 @@ export default function CoachSelect() {
                       </p>
 
                       {unlocked && entitlement && entitlement.bondXp > 0 && (
-                        <p className="text-[11px] text-on-surface-variant/60 mt-1.5 tabular-nums">
+                        <p className="text-[11px] text-on-surface-variant mt-1.5 tabular-nums">
                           Bond {bondLevelForXp(entitlement.bondXp)} ·{' '}
                           {entitlement.bondXp.toLocaleString()} XP together
                         </p>
@@ -219,7 +219,7 @@ export default function CoachSelect() {
               })}
             </div>
 
-            <p className="text-xs text-on-surface-variant/60 mt-5 leading-relaxed">
+            <p className="text-xs text-on-surface-variant mt-5 leading-relaxed">
               Coaches change the tone, never the advice. Calorie targets, allergen filtering and
               every safety boundary are computed the same way whoever is in your corner.
             </p>

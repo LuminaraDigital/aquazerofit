@@ -17,6 +17,12 @@ import { TargetsNotSetCard } from './SetupPrompt';
 /** Destinations that are fully functional before any biometrics exist. */
 const OPEN_SURFACES = [
   {
+    to: '/nutrition/capture',
+    icon: 'photo_camera',
+    title: 'Log a meal',
+    body: 'Photograph a meal and confirm the items before they log.',
+  },
+  {
     to: '/workouts',
     icon: 'fitness_center',
     title: 'Browse workouts',

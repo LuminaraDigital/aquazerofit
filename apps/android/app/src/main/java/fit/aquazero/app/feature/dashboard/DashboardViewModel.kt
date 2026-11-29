@@ -22,10 +22,10 @@ import fit.aquazero.app.core.model.NutritionEmphasis
 import fit.aquazero.app.core.model.ProgressionStatusDto
 import fit.aquazero.app.core.model.ReadinessAssessmentDto
 import fit.aquazero.app.core.model.WellnessProfileDto
-import fit.aquazero.app.core.ui.givenNameForGreeting
 import fit.aquazero.app.core.model.WorkoutSessionStatus
 import fit.aquazero.app.core.ui.CoachRoster
 import fit.aquazero.app.core.ui.NutritionFormat
+import fit.aquazero.app.core.ui.givenNameForGreeting
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow

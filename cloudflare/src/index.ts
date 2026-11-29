@@ -83,7 +83,12 @@ async function serveAsset(request: Request, env: Env): Promise<Response> {
   const next = samePathSlashRedirect(request.url, asset.status, asset.headers.get('Location'));
   if (next) asset = await env.ASSETS.fetch(new Request(next, request));
   if (asset.status === 404) {
-    const shell = await env.ASSETS.fetch(new Request(new URL('/index.html', url.origin), request));
+    // The asset host redirects /index.html to / with 307 under
+    // drop-trailing-slash, so that path is not a 200 shell. Fetch the
+    // published shell at / instead. This is one ASSETS call, not a
+    // recursive worker fetch, so it cannot loop. Direct /index.html
+    // requests still pass through above and keep the 307.
+    const shell = await env.ASSETS.fetch(new Request(new URL('/', url.origin), request));
     if (shell.ok) return shell;
   }
   return llmsTxtResponse(request, asset);

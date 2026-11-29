@@ -1,7 +1,7 @@
 /**
  * Workout Detail + guided session - pixel reference: full_body_strength_details.
- * Session view for GET /workouts/today (the :id route param is the session id;
- * today's session is always the source of truth). Renders the optional
+ * Session view for GET /workouts/today. The :id route param is today's
+ * session id; a different or unknown id is a not-found state, not a rest day. Renders the optional
  * pre-computed `resolved` read model verbatim when present (weight per set,
  * RiR targets, rest timers) and falls back to the legacy rendering when it is
  * absent. Includes per-exercise swap, a guided stepper with rest countdown
@@ -80,12 +80,15 @@ export default function WorkoutDetail() {
   const [shareOpen, setShareOpen] = useState(false);
   const [sharePayload, setSharePayload] = useState<ShareCardPayload | null>(null);
 
-  // The :id route param is the session id; we always render today's session
-  // (if the id mismatches we still show today's - noted deviation per brief).
+  // The :id route param must be today's session. A mismatch or missing
+  // session is not-found: showing "No session today" for /workouts/bad-id
+  // made a broken link look like a rest day.
   const sessionQuery = useQuery({ ...todayWorkoutQuery, select: selectToday });
-  const session = sessionQuery.data?.session ?? null;
-  const resolved = sessionQuery.data?.resolved ?? null;
-  const sessionId = session?.id ?? id ?? '';
+  const todaySession = sessionQuery.data?.session ?? null;
+  const session = todaySession && (!id || todaySession.id === id) ? todaySession : null;
+  const resolved = session ? sessionQuery.data?.resolved ?? null : null;
+  const sessionId = session?.id ?? '';
+  const unknownDeepLink = Boolean(id) && !sessionQuery.isPending && !sessionQuery.isError && !session;
 
   const resolvedByExerciseId = useMemo(() => {
     const map = new Map<string, ResolvedTodayEntry>();
@@ -375,6 +378,22 @@ export default function WorkoutDetail() {
           <ErrorState
             message="Could not load the workout."
             retry={() => void sessionQuery.refetch()}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (unknownDeepLink) {
+    return (
+      <div className="mx-auto w-full max-w-md px-5 pb-10">
+        <AppHeader back />
+        <div className="mt-6">
+          <EmptyState
+            icon="search_off"
+            title="Workout not found"
+            body="This workout is not in your plan for today."
+            action={<SecondaryButton onClick={() => navigate('/workouts')}>Back to Training</SecondaryButton>}
           />
         </div>
       </div>

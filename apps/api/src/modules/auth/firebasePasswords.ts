@@ -81,7 +81,11 @@ function restGateway(key: string): FirebasePasswords {
   const gateway: FirebasePasswords = {
     async create({ email, password, displayName }) {
       try {
-        const created = await adminAuth().createUser({ email, password, displayName });
+        const created = await adminAuth().createUser({
+          email,
+          password,
+          ...(displayName.trim() ? { displayName: displayName.trim() } : {}),
+        });
         return created.uid;
       } catch (err) {
         if ((err as { code?: unknown }).code === 'auth/email-already-exists') return null;

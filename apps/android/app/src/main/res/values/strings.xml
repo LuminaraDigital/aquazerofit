@@ -359,7 +359,7 @@
     </plurals>
 
     <!-- ===================== Dashboard ===================== -->
-    <string name="dashboard_greeting">Hey</string>
+    <string name="dashboard_greeting">Hey there</string>
     <string name="dashboard_greeting_named">Hey, %1$s</string>
     <string name="dashboard_nutrition_title">Nutrition</string>
     <string name="dashboard_protein_title">Protein</string>
@@ -953,7 +953,7 @@
     <string name="setup_reveal_continue">Continue</string>
 
     <!-- First run: signed in, no profile yet -->
-    <string name="firstrun_greeting">Hey</string>
+    <string name="firstrun_greeting">Hey there</string>
     <string name="firstrun_greeting_named">Hey, %1$s</string>
     <string name="firstrun_body">You are in - nothing to fill in first. Have a look around, and set your targets whenever you are ready.</string>
     <string name="firstrun_start_here">Start here</string>
@@ -969,7 +969,7 @@
     <string name="targets_not_set_title">Daily targets</string>
     <string name="targets_not_set_body">Not set up yet. We work your calories, macros and water out from your height, weight, age and how active you are - we never guess them, so there is nothing to show until you tell us.</string>
     <string name="targets_not_set_cta">Set up my targets</string>
-    <string name="targets_not_set_footnote">Five questions, about thirty seconds.</string>
+    <string name="targets_not_set_footnote">Six questions, about thirty seconds.</string>
 
     <!-- Settings -->
     <string name="settings_title">Profile &amp; settings</string>

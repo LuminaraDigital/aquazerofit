@@ -12,6 +12,7 @@
 import { Link } from 'react-router-dom';
 import { AppHeader } from '../../components/ui/AppHeader';
 import { useMe } from '../../lib/queries';
+import { heyGreeting } from '../../lib/greetingName';
 import { TargetsNotSetCard } from './SetupPrompt';
 
 /** Destinations that are fully functional before any biometrics exist. */
@@ -38,7 +39,7 @@ const OPEN_SURFACES = [
 
 export default function FirstRun() {
   const { data: user } = useMe();
-  const firstName = user?.displayName?.split(' ')[0] ?? '';
+  const greeting = heyGreeting(user?.displayName, user?.email);
 
   return (
     <div>
@@ -47,7 +48,7 @@ export default function FirstRun() {
       <main className="px-container-margin">
         <section className="mt-5 mb-5 reveal">
           <h1 className="font-heading font-semibold tracking-tight text-3xl text-on-surface leading-tight">
-            Hey{firstName ? `, ${firstName}` : ''}
+            {greeting}
           </h1>
           <p className="text-sm text-on-surface-variant mt-1.5 leading-relaxed">
             You are in - nothing to fill in first. Have a look around, and set your targets

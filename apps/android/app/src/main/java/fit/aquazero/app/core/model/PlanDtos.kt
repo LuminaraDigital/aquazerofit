@@ -77,7 +77,7 @@ data class TrainingPlanDto(
 /** Response of `GET /plans/current` and `POST /plans/generate` — `{plan}`. */
 @Serializable
 data class PlanEnvelopeDto(
-    val plan: TrainingPlanDto,
+    val plan: TrainingPlanDto? = null,
 )
 
 /** Mirrors TS `ReadinessSignal`. */

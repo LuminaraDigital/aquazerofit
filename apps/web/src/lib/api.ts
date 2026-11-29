@@ -111,7 +111,8 @@ async function tryCookieRefresh(): Promise<boolean> {
     headers: { 'Content-Type': 'application/json' },
     body: '{}',
   });
-  if (!res.ok) return false;
+  // 204: no session hint, not an error. 401: a token was presented and refused.
+  if (!res.ok || res.status === 204) return false;
   const data = (await res.json()) as AuthResponse;
   if (!data.accessToken) return false;
   tokenStore.set(data);

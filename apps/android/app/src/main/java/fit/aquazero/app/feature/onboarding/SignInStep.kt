@@ -36,7 +36,7 @@ internal sealed interface SignInStep {
  * [CaptchaRequirement.Unavailable] aborts rather than submitting. That is the
  * fail-closed choice: `/auth/captcha` and `/auth/register` are the same host,
  * so a lookup that failed almost certainly means a register that would fail
- * too — and submitting anyway swaps a plain "check your connection" for the
+ * too, and submitting anyway swaps a plain "check your connection" for the
  * server's `VALIDATION_FAILED`, which reads like the user typed something
  * wrong.
  */
@@ -46,14 +46,15 @@ internal fun registerStepFor(
 ): SignInStep = when (requirement) {
     is CaptchaRequirement.NotRequired -> SignInStep.Submit(captchaToken = null)
     is CaptchaRequirement.Required -> SignInStep.Challenge(CAPTCHA_ACTION_REGISTER)
-    is CaptchaRequirement.Unavailable -> SignInStep.Abort(messages.challengeUnavailable)
+    is CaptchaRequirement.Unavailable ->
+        SignInStep.Abort(captchaLoadErrorMessage(requirement.failure, messages))
 }
 
 /**
  * The same decision for a reset mail.
  *
  * `POST /auth/password-reset/request` sits behind the same `assertHuman` gate
- * as registration, so it needs the same detour — and the same fail-closed
+ * as registration, so it needs the same detour, and the same fail-closed
  * answer when the gate itself cannot be reached. It is a separate function
  * rather than a parameter on [registerStepFor] because the action name is
  * what the server audits the attempt under, and the two must not be able to
@@ -65,7 +66,8 @@ internal fun passwordResetStepFor(
 ): SignInStep = when (requirement) {
     is CaptchaRequirement.NotRequired -> SignInStep.Submit(captchaToken = null)
     is CaptchaRequirement.Required -> SignInStep.Challenge(CAPTCHA_ACTION_PASSWORD_RESET)
-    is CaptchaRequirement.Unavailable -> SignInStep.Abort(messages.challengeUnavailable)
+    is CaptchaRequirement.Unavailable ->
+        SignInStep.Abort(captchaLoadErrorMessage(requirement.failure, messages))
 }
 
 /** Turn the challenge's single outcome into the next step. */

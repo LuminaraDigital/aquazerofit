@@ -246,14 +246,14 @@ than the `feature -> feature` edges Phase 1 removed.
 
 | | |
 | --- | --- |
-| Android Gradle Plugin | 9.3.2 |
-| Gradle | 9.5.0 |
-| Kotlin | 2.3.20 (JVM target 17) |
-| compileSdk / targetSdk / minSdk | 37 / 36 / 26 |
-| Compose BOM | 2026.08.00, Navigation 3 |
-| Hilt | 2.60.1 (KSP 2.3.11) |
-| Room | 3.0.2 |
-| Retrofit / OkHttp | 3.0.0 / 5.5.0 |
+| Android Gradle Plugin | 9.5.3 |
+| Gradle | 9.9.4 |
+| Kotlin | 2.5.0 (JVM target 17) |
+| compileSdk / targetSdk / minSdk | 37.1 / 36 / 26 |
+| Compose BOM | 2026.12.00, Navigation 3 |
+| Hilt | 2.61 (KSP 2.3.15) |
+| Room | 3.0.3 |
+| Retrofit / OkHttp | 3.0.0 / 5.5.1 |
 
 `detekt` is pinned to a `2.0.0-alpha` deliberately: 1.23.8 is the last 1.x, and
 its embedded Kotlin compiler throws on the JDK 25 that Android Studio's JBR now

@@ -48,7 +48,13 @@ val publicOrigin = "https://aquazerofit.com"
 
 android {
   namespace = "fit.aquazero.app"
-  compileSdk = 37
+  // Compose 1.13 (BOM 2026.12) and Coil 3.7 require API 37.1 at compile time.
+  // targetSdk stays 36: this does not opt the app into new runtime behavior.
+  compileSdk {
+    version = release(37) {
+      minorApiLevel = 1
+    }
+  }
 
   defaultConfig {
     applicationId = "fit.aquazero.app"
@@ -246,6 +252,19 @@ tasks.matching { it.name == "packageRelease" || it.name == "packageReleaseBundle
       }
     }
   }
+
+// Hilt 2.61 depends on kotlin-metadata-jvm 2.4.x, which stops at metadata
+// 2.4.0. Kotlin 2.5 emits 2.5.0 metadata, and the processor tells us to
+// update that reader. Force it on every configuration, including the
+// Hilt Java compile classpath, which is not the KSP classpath.
+configurations.configureEach {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+      useVersion("2.5.0")
+      because("Hilt 2.61 cannot read Kotlin 2.5 metadata without kotlin-metadata-jvm 2.5.0")
+    }
+  }
+}
 
 dependencies {
   val composeBom = platform(libs.androidx.compose.bom)

@@ -28,7 +28,7 @@ interface LlmsSection {
 export const LLMS_SECTIONS: readonly LlmsSection[] = [
   {
     heading: 'Product',
-    paths: ['/', '/features', '/how-it-works', '/aqua-coach', '/safety', '/google-play'],
+    paths: ['/', '/features', '/how-it-works', '/aqua-coach', '/safety', '/google-play', '/white-paper'],
   },
   {
     heading: 'Policies and support',

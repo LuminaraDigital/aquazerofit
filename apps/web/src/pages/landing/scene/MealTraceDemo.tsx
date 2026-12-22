@@ -85,9 +85,9 @@ export function MealTraceDemo() {
     <div className="lp-panel mt-8 p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-outline-variant/50 pb-4">
         <div>
-          <p className="stat-label text-primary">Interactive meal trace</p>
+          <p className="stat-label text-primary">Try a sample breakfast</p>
           <p className="mt-1 text-[14.5px] text-on-surface-variant">
-            Edit any proposed portion below. Nothing logs until you confirm — code multiplies every gram.
+            Change a portion to see the totals update. This demo won’t save anything to your account.
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-secondary">
@@ -98,7 +98,7 @@ export function MealTraceDemo() {
         </span>
       </div>
 
-      <div className="mt-4 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mt-4 grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_260px] lg:grid-cols-1">
         <ul className="divide-y divide-outline-variant/50">
           {SAMPLE_PLATE.map((item) => {
             const g = grams[item.key] ?? item.defaultGrams;
@@ -142,7 +142,7 @@ export function MealTraceDemo() {
         </ul>
 
         <div className="rounded-xl border border-outline-variant/60 bg-surface p-4">
-          <p className="stat-label">Deterministic total</p>
+          <p className="stat-label">Meal total</p>
           <p className="mt-1 font-heading text-[44px] font-bold leading-none tabular-nums text-on-surface">
             {totals.kcal}
             <span className="ml-1.5 font-body text-[14px] font-medium text-on-surface-variant">

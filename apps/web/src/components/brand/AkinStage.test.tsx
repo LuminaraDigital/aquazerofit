@@ -58,8 +58,8 @@ describe('AkinStage', () => {
   it('reserves the pose box with intrinsic dimensions', () => {
     const { container } = render(<AkinStage autoPlay={false} />);
     const img = container.querySelector('img.akin-pose-in');
-    expect(img?.getAttribute('width')).toBe('682');
-    expect(img?.getAttribute('height')).toBe('1024');
+    expect(img?.getAttribute('width')).toBe('1024');
+    expect(img?.getAttribute('height')).toBe('1536');
     expect(img?.getAttribute('decoding')).toBe('async');
   });
 

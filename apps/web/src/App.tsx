@@ -16,6 +16,7 @@ import { RouteFallbackSkeleton } from './components/ui/Skeleton';
 import { IntroVideo } from './components/brand/IntroVideo';
 
 const Landing = lazy(() => import('./pages/landing/Landing'));
+const WhitePaper = lazy(() => import('./pages/landing/WhitePaper'));
 const FeaturesPage = lazy(() => import('./pages/landing/Features'));
 const HowItWorksPage = lazy(() => import('./pages/landing/HowItWorks'));
 /* Marketing page for the coach. Routed at /aqua-coach because /coach is the
@@ -111,12 +112,13 @@ export default function App() {
   return (
     <>
     <TelegramChrome />
-    <IntroVideo />
+    {(isTMA() || tokenStore.isAuthenticated) && <IntroVideo />}
     <ScrollToTop />
     <ErrorBoundary resetKey={pathname}>
       <Suspense fallback={<RouteFallbackSkeleton />}>
         <Routes>
         <Route path="/landing" element={<LandingAlias />} />
+        <Route path="/white-paper" element={<WhitePaper />} />
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/aqua-coach" element={<AquaCoachPage />} />

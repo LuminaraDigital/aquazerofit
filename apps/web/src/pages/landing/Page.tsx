@@ -1,3 +1,4 @@
+import './campaign.css';
 /**
  * Shared scaffolding for the marketing sub-pages (/features, /how-it-works,
  * /aqua-coach, /safety, /google-play).
@@ -21,7 +22,7 @@ export function MarketingPage({ path, children }: { path: string; children: Reac
   if (telegram) return <Navigate to="/welcome" replace />;
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-surface text-on-surface">
+    <div className="campaign relative min-h-screen overflow-x-clip bg-surface text-on-surface">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
@@ -64,7 +65,7 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16">
+    <section className="campaign-sub relative overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16">
       {backdrop}
       <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8">
         <div

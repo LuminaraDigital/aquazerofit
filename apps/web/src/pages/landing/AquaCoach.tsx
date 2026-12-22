@@ -1,10 +1,11 @@
+import { PortraitView } from './PortraitView';
 /**
- * /aqua-coach — 28-Fighter Locker Room & Guardrail Lab.
+ * /aqua-coach — 32-Fighter Locker Room & Guardrail Lab.
  *
  * Route is /aqua-coach, not /coach (the signed-in chat screen).
  * Publishes every guardrail classifier label, verbatim CRISIS_SIGNPOST,
  * grounding & memory constants from `@aquazerofit/shared`, the flippable
- * AZH-001 card, the 28-fighter roster, and a keyboard-accessible Classifier Lab.
+ * AZH-001 card, the 32-fighter roster, and a keyboard-accessible Classifier Lab.
  */
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -140,9 +141,9 @@ export default function AquaCoachPage() {
     <MarketingPage path="/aqua-coach">
       <PageHero
         crumb="Aqua Coach"
-        kicker={`${COACHES.length} Fighter Personas · Code-Enforced Guardrails`}
-        title="The coach that knows where it stops"
-        lead="Twenty-eight martial arts personas over one deterministic wellness engine. Each fighter brings their own voice to your logged day, while every refusal boundary is enforced in code before and after every reply."
+        kicker="MMA · Boxing · Grappling"
+        title="Choose your fighter coach"
+        lead="Meet 32 martial arts personalities. Ask about dinner after training, a missed session or a rest day. Each AI coach uses your own log and the same wellness safeguards."
         secondary={{ to: '/how-it-works', label: 'See the whole journey' }}
         backdrop={<ArenaGridCanvas variant="stage" />}
         aside={
@@ -159,10 +160,23 @@ export default function AquaCoachPage() {
         <PageSection
           id="roster"
           eyebrow="The Corner Roster"
-          title={`All ${COACHES.length} fighters, one safety wall`}
+          title={`All ${COACHES.length} fighters in your corner`}
           lead="Personality changes tone and word choice only. Every target calculation, allergen filter and medical refusal stays identical whoever is in your corner — and every fighter unlocks by showing up."
         >
           <FighterLockerRoom />
+        </PageSection>
+
+        <PageSection id="guests" eyebrow="Aqua Zero artwork" title="Guest fighters"
+          lead="Explore three more illustrations from the Aqua Zero collection.">
+          <div className="guest-lineup">
+            {['Ring boxer', 'Silver veteran', 'AZX fighter'].map((name, i) => (
+              <figure key={name}>
+                <img loading="lazy" src={'/campaign/guests/guest' + (i + 4) + '.webp'} alt={name} />
+                <PortraitView src={'/campaign/guests/guest' + (i + 4) + '.webp'} name={name} />
+                <figcaption>{name}</figcaption>
+              </figure>
+            ))}
+          </div>
         </PageSection>
 
         <PageSection

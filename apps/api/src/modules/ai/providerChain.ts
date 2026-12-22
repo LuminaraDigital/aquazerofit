@@ -32,6 +32,24 @@ export interface ProviderDef {
 
 export const PROVIDERS: ProviderDef[] = [
   {
+    name: 'nvidia',
+    baseUrl: 'https://integrate.api.nvidia.com/v1',
+    baseUrlEnv: 'NVIDIA_BASE_URL',
+    keyEnv: 'NVIDIA_API_KEY',
+    // Default is nvidia/nemotron-3.5-super-vl-120b-a12b (smoke tested HTTP 200
+    // on 2026-11-02). meta/llama-3.2-11b-vision-instruct was retired on NIM and
+    // now answers 404 "Function not found", so it is no longer the default.
+    // Override with NVIDIA_MODEL_VISIONPRIMARY (one lane) or NVIDIA_MODEL (all).
+    supportsVision: true,
+    models: {
+      visionPrimary: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+      chatFast: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+      planStructured: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+      safetyCheap: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+      insightBatch: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+    },
+  },
+  {
     name: 'groq',
     baseUrl: 'https://api.groq.com/openai/v1',
     keyEnv: 'GROQ_API_KEY',
@@ -76,24 +94,6 @@ export const PROVIDERS: ProviderDef[] = [
       planStructured: 'gemini-flash-latest',
       safetyCheap: 'gemini-flash-lite-latest',
       insightBatch: 'gemini-flash-latest',
-    },
-  },
-  {
-    name: 'nvidia',
-    baseUrl: 'https://integrate.api.nvidia.com/v1',
-    baseUrlEnv: 'NVIDIA_BASE_URL',
-    keyEnv: 'NVIDIA_API_KEY',
-    // Default is nvidia/nemotron-3.5-super-vl-120b-a12b (smoke tested HTTP 200
-    // on 2026-11-02). meta/llama-3.2-11b-vision-instruct was retired on NIM and
-    // now answers 404 "Function not found", so it is no longer the default.
-    // Override with NVIDIA_MODEL_VISIONPRIMARY (one lane) or NVIDIA_MODEL (all).
-    supportsVision: true,
-    models: {
-      visionPrimary: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
-      chatFast: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
-      planStructured: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
-      safetyCheap: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
-      insightBatch: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
     },
   },
   {

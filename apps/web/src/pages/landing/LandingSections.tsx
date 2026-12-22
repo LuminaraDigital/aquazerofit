@@ -57,15 +57,15 @@ const SCREENS: ReadonlyArray<{
   {
     id: 'nutrition',
     title: 'Per-meal logging',
-    caption: 'A searchable food corpus, barcode scanning and day navigation, meal by meal.',
-    rail: 'Barcode + corpus lookup',
+    caption: 'Scan a barcode, look up a food or check what you had for lunch yesterday.',
+    rail: 'Barcode scanner and food search',
     alt: 'Nutrition day view: 2,382 kcal remaining of a 2,580 goal, macros against target, quick actions to scan a meal or barcode, and each meal of the day.',
   },
   {
     id: 'coach',
     title: 'A coach that knows your day',
     caption: 'Grounded in what you have logged, with the wellness boundary always on screen.',
-    rail: '28 fighter personas',
+    rail: '32 fighter personas',
     alt: 'Coach chat with Akin: advice on easing into a recovery jog, under the persistent wellness disclaimer.',
   },
   {
@@ -78,8 +78,8 @@ const SCREENS: ReadonlyArray<{
   {
     id: 'workouts',
     title: 'Training that fits your kit',
-    caption: 'An openly licensed exercise corpus, filtered to the equipment you actually own.',
-    rail: 'CC BY-SA · kit-filtered',
+    caption: 'Choose a session for the equipment you have, or find exercises that need none.',
+    rail: 'Home workout library',
     alt: 'Workouts: today’s full-body strength session with its exercises and a start button, the training week, and the exercise library.',
   },
   {
@@ -117,13 +117,12 @@ export function Gallery() {
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-20">
         <div className="min-w-0">
           <Reveal>
-            <p className="stat-label text-primary">Android &amp; Mini App Captures</p>
+            <p className="stat-label text-primary">Inside AquaZeroFit</p>
             <h2 id="screens-title" className={`${H2} mt-2`}>
-              Real screens from the running app.
+              See a day in the app.
             </h2>
             <p className={LEAD}>
-              Captured from the Android app, signed in to a test account. Every number on them came
-              out of the same code you would be using.
+              Explore real Android screens from a sample account. Switch between meals, workouts and progress to see what you can track.
             </p>
           </Reveal>
 
@@ -214,8 +213,8 @@ const MEAL_STEPS: Array<{ actor: Actor; title: string; body: string }> = [
   },
   {
     actor: 'Model',
-    title: 'It proposes items and portions',
-    body: 'A vision model names what it sees. A proposal, never an entry.',
+    title: 'Check the suggested foods',
+    body: 'AI identifies the foods on your plate and suggests portions for you to review.',
   },
   {
     actor: 'You',
@@ -224,23 +223,23 @@ const MEAL_STEPS: Array<{ actor: Actor; title: string; body: string }> = [
   },
   {
     actor: 'Code',
-    title: 'Code counts it',
-    body: 'Calories and macros are looked up and multiplied from the food database. No model does arithmetic.',
+    title: 'See your macros',
+    body: 'The app uses food database values and your portions to calculate calories, protein, carbs and fat.',
   },
 ];
 
 const FACTS = [
   {
     term: 'Targets',
-    body: 'Mifflin–St Jeor, an activity factor and a safe weekly rate, clamped to a calorie floor with the clamp disclosed on screen.',
+    body: 'See how your profile, goal and activity level shape your calorie and hydration targets.',
   },
   {
     term: 'Allergens',
-    body: 'A deterministic filter runs after generation with zero tolerance. A suggestion that cannot be proven safe is not shown.',
+    body: 'Meal suggestions are checked against your listed allergens. If the app cannot verify a suggestion, it leaves it out.',
   },
   {
     term: 'Training',
-    body: 'Home plans from an openly licensed exercise corpus, filtered to the equipment you own and re-tuned as progress moves.',
+    body: 'Choose the equipment you have at home. Your plan adapts as you log workouts.',
   },
   {
     term: 'Progress',
@@ -252,14 +251,20 @@ export function Split() {
   return (
     <section id="features" aria-labelledby="features-title" className="scroll-mt-24">
       <Reveal>
-        <p className="stat-label text-primary">Architecture Split</p>
+        <p className="stat-label text-primary">Photo meal logging</p>
         <h2 id="features-title" className={`${H2} mt-2 max-w-[14em]`}>
-          The model looks. You confirm. Code counts.
+          What’s in your breakfast?
         </h2>
         <p className={LEAD}>
-          Models identify, interpret and explain. Code calculates, filters and enforces. That
-          split is the whole design, and it is why the numbers on your screen can be trusted.
+          Take a photo and check the suggested portions. Try it with avocado toast below. Adjust the eggs or sourdough and watch the calories and macros change.
         </p>
+      </Reveal>
+
+      <Reveal delay={60}>
+        <div className="breakfast-demo">
+          <img src="/campaign/breakfast.webp" width="1672" height="941" loading="lazy" alt="Poached eggs and sliced avocado on sourdough toast" />
+          <MealTraceDemo />
+        </div>
       </Reveal>
 
       <ol className="mt-12 grid gap-px overflow-hidden rounded-card border border-outline-variant/75 bg-outline-variant/60 sm:grid-cols-2 lg:grid-cols-4">
@@ -278,10 +283,6 @@ export function Split() {
           </Reveal>
         ))}
       </ol>
-
-      <Reveal delay={60}>
-        <MealTraceDemo />
-      </Reveal>
 
       <Reveal>
         <dl className="mt-14 grid gap-x-16 sm:grid-cols-2">
@@ -310,19 +311,18 @@ export function CoachDemo() {
     <section id="coach" aria-labelledby="coach-title" className="scroll-mt-24">
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:gap-14">
         <Reveal>
-          <p className="stat-label text-primary">Your Corner · 28 AZX Fighters</p>
+          <p className="stat-label text-primary">Your Corner · 32 AZX Fighters</p>
           <h2 id="coach-title" className={`${H2} mt-2`}>
-            Answers from your day. Stops where medicine starts.
+            Who’s in your corner?
           </h2>
           <p className={LEAD}>
-            Pick any fighter from the Aqua Zero roster to work your corner. Each coach brings their
-            own training voice over the exact same grounded context and code-enforced safety wall.
+            Try the calm of a Muay Thai fighter or the energy of a kickboxer. Ask what to cook after training or how your week is going. Aqua Coach draws on the meals and workouts you log.
           </p>
           <ul className="mt-7 border-b border-outline-variant/60">
             {[
-              'Grounded in your real targets, logs and plan, not a generic chatbot',
-              'Remembers only what you confirm; suggested facts wait for your approval',
-              'Every fighter is unlockable by showing up — never locked behind a paywall',
+              'Get answers based on your targets, logs and plan',
+              'Choose what your coach can remember',
+              'Unlock all 32 coaches through regular use',
             ].map((item) => (
               <li key={item} className="flex gap-3 border-t border-outline-variant/60 py-3.5 text-[15.5px] leading-relaxed text-on-surface">
                 <span className="material-symbols-outlined mt-0.5 text-[20px] text-secondary" aria-hidden="true">
@@ -333,7 +333,7 @@ export function CoachDemo() {
             ))}
           </ul>
           <div className="mt-4">
-            <MoreLink to="/aqua-coach">Explore all 28 fighters &amp; guardrails</MoreLink>
+            <MoreLink to="/aqua-coach">Meet the fighter coaches</MoreLink>
           </div>
         </Reveal>
 
@@ -351,12 +351,12 @@ export function CoachDemo() {
 
 const INVARIANTS = [
   {
-    title: 'Code calculates',
-    body: 'Calorie maths is deterministic lookup-and-multiply. A model never produces a number you are shown as fact.',
+    title: 'Food data',
+    body: 'The app calculates calories from food data and confirmed portions.',
   },
   {
-    title: 'Floors are enforced',
-    body: 'Targets are clamped to configured calorie floors, and the clamp is disclosed on screen rather than hidden.',
+    title: 'Minimum calorie targets',
+    body: 'The app shows you when a minimum calorie limit changes your target.',
   },
   {
     title: 'Nothing logs itself',
@@ -368,11 +368,11 @@ const INVARIANTS = [
   },
   {
     title: 'Personalisation is opt-in',
-    body: 'AI personalisation is gated on consent you give explicitly, and remembered facts need your approval.',
+    body: 'Choose whether to personalise your AI coach. You approve each memory before it’s saved.',
   },
   {
-    title: 'The ledger is append-only',
-    body: 'Usage credits are folded from an immutable transaction log, so a balance cannot be quietly rewritten.',
+    title: 'Credit history',
+    body: 'Each credit transaction stays on record, including any credits returned to you.',
   },
 ];
 
@@ -385,16 +385,15 @@ export function Safety() {
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
         <Reveal>
-          <p className="stat-label text-primary">Safety Gate</p>
+          <p className="stat-label text-primary">Your data & wellbeing</p>
           <h2 id="safety-title" className={`${H2} mt-2`}>
-            Six rules a release cannot break.
+            You stay in control.
           </h2>
           <p className={LEAD}>
-            Invariants enforced in code and covered by the test suite. A build that breaks one of
-            them does not ship.
+            Review a meal before it goes in your log, decide what your coach remembers and see how the app sets limits on calorie targets.
           </p>
           <div className="mt-4">
-            <MoreLink to="/safety">How each one is enforced</MoreLink>
+            <MoreLink to="/safety">Read about safety and privacy</MoreLink>
           </div>
         </Reveal>
 
@@ -444,7 +443,7 @@ export function WaysIn() {
             </h3>
             <p className="mt-3 max-w-[42ch] text-[16px] leading-relaxed text-on-surface-variant">
               Opens inside the Telegram client you already have. No download, no new password,
-              and your host theme binds cleanly to the interface.
+              and the app follows your Telegram theme.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -483,6 +482,44 @@ export function WaysIn() {
           </Reveal>
         </div>
       </div>
+
+      <Reveal>
+        <div className="mt-5 flex flex-col items-start gap-6 rounded-card border border-primary/40 bg-surface-container p-7 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-[38em]">
+            <p className="stat-label text-primary">AquaZeroFit white paper · 12 pages</p>
+            <h3 className="mt-2 font-heading text-[28px] font-semibold leading-tight text-on-surface">
+              Why a rest day counts
+            </h3>
+            <p className="mt-2 text-base leading-relaxed text-on-surface-variant">
+              Follow two days in fight camp. See how a meal photo becomes a log, how your coach
+              uses it and why recovery earns XP.
+            </p>
+            <Link to="/white-paper" className="mt-2 inline-flex min-h-[44px] items-center font-semibold text-primary hover:underline">
+              Read online →
+            </Link>
+          </div>
+          <a
+            href="/AquaZeroFit-White-Paper.pdf"
+            download
+            className="azf-cta-text inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-primary-fixed-dim px-5 py-3 text-[15px] font-semibold hover:brightness-110 lg:shrink-0"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+            </svg>
+            Download white paper (PDF)
+          </a>
+        </div>
+      </Reveal>
 
       <Reveal>
         <div className="mt-5 flex flex-col gap-4 rounded-card border border-outline-variant/65 bg-surface-container-low p-7 lg:flex-row lg:items-center lg:justify-between">

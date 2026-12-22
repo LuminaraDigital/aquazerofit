@@ -198,9 +198,9 @@ export default function HowItWorksPage() {
     <MarketingPage path="/how-it-works">
       <PageHero
         crumb="How it works"
-        kicker="Six steps in order"
-        title="From sign-up to steady state"
-        lead="Six steps, in the order you will meet them. Each step separates what you do from what the code does out of sight — because transparency matters in a product that handles what you eat and weigh."
+        kicker="Your first session"
+        title="From first meal to first milestone"
+        lead="Set a goal, try a workout and log a meal. Follow these six steps to see how a fighter coach uses your activity to answer questions about your day."
         secondary={{ to: '/features', label: 'Browse the features' }}
       >
         {/* Full-width 6-Step Timeline Rail (unique signature of /how-it-works) */}

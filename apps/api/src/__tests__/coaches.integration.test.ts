@@ -18,6 +18,8 @@ process.env.AZF_DATA_DIR = dataDir;
 
 const { createApp } = await import('../app');
 const { getStore } = await import('../platform/store');
+const { activeCoachFor } = await import('../modules/coaches/service');
+const { systemMessagesFor, personaPromptVersion } = await import('../modules/ai/persona');
 const app = createApp();
 const base = '/api/v1';
 
@@ -49,7 +51,7 @@ describe('coach roster', () => {
     const res = await request(app).get(`${base}/coaches`).set(auth());
     expect(res.status).toBe(200);
     expect(res.body.activeCoachId).toBe('akin');
-    expect(res.body.roster.length).toBeGreaterThanOrEqual(9);
+    expect(res.body.roster).toHaveLength(32);
 
     // Locked coaches are present — the ladder has to be visible to be climbed.
     const locked = res.body.entitlements.filter((e: { unlocked: boolean }) => !e.unlocked);
@@ -70,6 +72,22 @@ describe('coach roster', () => {
 });
 
 describe('entitlement enforcement', () => {
+  it.each([
+    ['rhys', 'Rhys Mercer', 'boxer'],
+    ['bjorn', 'Bjorn Halden', 'wrestler'],
+    ['leon', 'Leon Tan', 'kickboxer'],
+    ['jisu', 'Ji-su Han', 'taekwondo'],
+  ])('selects %s for chat with the shared safety instructions', async (coachId, name, style) => {
+    await request(app).post(base + '/coaches/select').set(auth()).send({ coachId }).expect(200);
+    const coach = activeCoachFor(userId);
+    expect(coach.name).toBe(name);
+    const [voice, rules] = systemMessagesFor(coach);
+    expect(voice.content).toContain(name);
+    expect(voice.content).toContain(style);
+    expect(rules).toEqual(systemMessagesFor(undefined)[1]);
+    expect(personaPromptVersion(coach).endsWith('+' + coachId)).toBe(true);
+  });
+
   it('lets a new account pick a free coach', async () => {
     const res = await request(app).post(`${base}/coaches/select`).set(auth()).send({ coachId: 'sanzo' });
     expect(res.status).toBe(200);

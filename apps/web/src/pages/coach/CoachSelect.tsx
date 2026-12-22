@@ -10,13 +10,13 @@
  * Stars price is a shortcut past a door that is already open to everyone, and
  * a screen that leads with the price teaches the opposite.
  */
-import { useState } from 'react';
+import './CoachSelect.css';
+import { useState, type CSSProperties } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { bondLevelForXp, type CoachEntitlement } from '@aquazerofit/shared';
 import { AppHeader } from '@/components/ui/AppHeader';
 import { BottomNav } from '@/components/ui/BottomNav';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { GlassCard } from '@/components/ui/GlassCard';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { SecondaryButton } from '@/components/ui/SecondaryButton';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -41,6 +41,16 @@ export default function CoachSelect() {
 
   const entitlementOf = (coachId: string): CoachEntitlement | undefined =>
     roster.data?.entitlements.find((e) => e.coachId === coachId);
+
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState<'All' | 'Unlocked' | 'Locked'>('All');
+  const query = search.trim().toLowerCase();
+  const visible = (roster.data?.roster ?? []).filter((coach) => {
+    const unlocked = entitlementOf(coach.id)?.unlocked ?? false;
+    if (filter !== 'All' && unlocked !== (filter === 'Unlocked')) return false;
+    return [coach.name, coach.ringName, coach.discipline, coach.voiceWord, coach.domain]
+      .some((value) => value.toLowerCase().includes(query));
+  });
 
   async function onSelect(coach: CoachCardData) {
     if (coach.id === roster.data?.activeCoachId) {
@@ -93,15 +103,14 @@ export default function CoachSelect() {
     <div className="pb-24">
       <AppHeader />
 
-      <main className="px-container-margin">
-        <section className="mt-5 mb-5">
-          <h1 className="font-heading font-semibold tracking-tight text-3xl text-on-surface leading-tight">
-            Your corner
-          </h1>
-        </section>
+      <main className="corner-picker mx-auto max-w-[1240px] px-container-margin">
+        <header className="corner-heading">
+          <h1 className="font-heading text-4xl font-semibold tracking-tight">Your corner</h1>
+          {roster.data && <LevelBar experience={roster.data.experience} />}
+        </header>
 
         {roster.isPending && (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="corner-grid">
             {Array.from({ length: 4 }, (_, i) => (
               <Skeleton key={i} className="h-64 w-full rounded-2xl" />
             ))}
@@ -117,15 +126,34 @@ export default function CoachSelect() {
 
         {roster.data && (
           <>
-            <GlassCard className="p-card-padding mb-5">
-              <LevelBar experience={roster.data.experience} />
-              <p className="text-xs text-on-surface-variant mt-2.5 leading-relaxed">
-                You earn XP for logging, training, hydrating and resting — never for eating less.
-              </p>
-            </GlassCard>
+            <div className="corner-tools">
+              <div role="group" aria-label="Coach availability" className="corner-filters">
+                {(['All', 'Unlocked', 'Locked'] as const).map((option) => (
+                  <button key={option} type="button" aria-pressed={filter === option}
+                    onClick={() => setFilter(option)}>
+                    {option} {option === 'All' && roster.data.roster.length}
+                  </button>
+                ))}
+              </div>
+              <label className="corner-search">
+                <span className="material-symbols-outlined" aria-hidden="true">search</span>
+                <input type="search" aria-label="Search by name, style or personality"
+                  placeholder="Name, style or personality" value={search}
+                  onChange={(event) => setSearch(event.target.value)} />
+              </label>
+            </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              {roster.data.roster.map((coach) => {
+            {visible.length === 0 && (
+              <div className="py-12 text-center" role="status">
+                <p>No coaches match your filters.</p>
+                <button type="button" className="p-3 text-primary" onClick={() => {
+                  setSearch('');
+                  setFilter('All');
+                }}>Show all coaches</button>
+              </div>
+            )}
+            <div className="corner-grid">
+              {visible.map((coach) => {
                 const entitlement = entitlementOf(coach.id);
                 const active = coach.id === roster.data.activeCoachId;
                 const unlocked = entitlement?.unlocked ?? false;
@@ -134,62 +162,47 @@ export default function CoachSelect() {
                 return (
                   <article
                     key={coach.id}
-                    className={`relative rounded-2xl overflow-hidden border transition-colors ${
-                      active ? 'border-primary' : 'border-outline/50'
-                    }`}
-                    style={active ? { borderColor: coach.colour } : undefined}
+                    className="corner-card"
+                    data-active={active}
+                    data-locked={!unlocked}
+                    style={{ '--fighter': coach.colour } as CSSProperties}
                   >
-                    <div
-                      className="relative h-40 flex items-end justify-center"
-                      style={{
-                        background: `linear-gradient(180deg, ${coach.colour}22 0%, transparent 100%)`,
-                      }}
-                    >
-                      <CoachPortrait
-                        art={coach.art}
-                        name={coach.name}
-                        colour={coach.colour}
-                        className={`h-40 w-full ${unlocked ? '' : 'grayscale opacity-45'}`}
-                      />
+                    <div className="corner-art">
+                      <CoachPortrait art={coach.art} name={coach.name} colour={coach.colour}
+                        className="corner-portrait" />
                       {active && (
-                        <span
-                          className="absolute top-2 left-2 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded font-medium"
-                          style={{ backgroundColor: coach.colour, color: '#04121a' }}
-                        >
+                        <span className="corner-status">
+                          <span className="material-symbols-outlined" aria-hidden="true">check_circle</span>
                           In your corner
                         </span>
                       )}
                       {!unlocked && (
-                        <span
-                          className="absolute top-2 right-2 material-symbols-outlined text-[16px] text-on-surface-variant"
-                          aria-hidden="true"
-                        >
-                          lock
+                        <span className="corner-status">
+                          <span className="material-symbols-outlined" aria-hidden="true">lock</span>
+                          Locked
                         </span>
                       )}
                     </div>
-
-                    <div className="p-3">
-                      <h2 className="font-heading font-semibold text-sm text-on-surface leading-tight">
-                        {coach.name}
-                      </h2>
-                      <p className="text-[11px] uppercase tracking-wider mt-0.5" style={{ color: coach.colour }}>
-                        {coach.ringName} · {coach.voiceWord}
+                    <div className="corner-profile">
+                      <p className="corner-alias font-heading">{coach.ringName}</p>
+                      <h2 className="font-heading">{coach.name}</h2>
+                      <p className="corner-style">{coach.discipline.split(' — ')[0]}</p>
+                      <p className="corner-voice">
+                        <strong>{coach.voiceWord}</strong> “{coach.tagline}”
                       </p>
-                      <p className="text-xs text-on-surface-variant/75 mt-1.5 leading-snug line-clamp-2">
-                        {coach.domain}
-                      </p>
+                      <p className="corner-domain">{coach.domain}</p>
 
                       {unlocked && entitlement && entitlement.bondXp > 0 && (
-                        <p className="text-[11px] text-on-surface-variant/60 mt-1.5 tabular-nums">
+                        <p className="text-[11px] text-[#aabdc4] mt-1.5 tabular-nums">
                           Bond {bondLevelForXp(entitlement.bondXp)} ·{' '}
                           {entitlement.bondXp.toLocaleString()} XP together
                         </p>
                       )}
 
-                      <div className="mt-3">
+                      <div className="corner-action">
                         {unlocked ? (
                           <PrimaryButton
+                            aria-label={active ? "Open chat with " + coach.name : "Choose " + coach.name}
                             onClick={() => void onSelect(coach)}
                             disabled={busy}
                             className="w-full text-sm py-2"
@@ -198,7 +211,7 @@ export default function CoachSelect() {
                           </PrimaryButton>
                         ) : (
                           <div className="space-y-1.5">
-                            <p className="text-[11px] text-on-surface-variant text-center">
+                            <p className="text-xs text-[#c7d7dd] text-center">
                               {coach.unlock.kind === 'earned' ? coach.unlock.label : ''}
                             </p>
                             {entitlement?.starsPrice != null && roster.data.starsAvailable && (
@@ -220,7 +233,7 @@ export default function CoachSelect() {
             </div>
 
             <p className="text-xs text-on-surface-variant/60 mt-5 leading-relaxed">
-              Coaches change the tone, never the advice. Calorie targets, allergen filtering and
+              You earn XP for logging, training, hydrating and resting. Calorie targets, allergen filtering and
               every safety boundary are computed the same way whoever is in your corner.
             </p>
           </>

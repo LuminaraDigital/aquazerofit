@@ -184,9 +184,9 @@ export default function FeaturesPage() {
     <MarketingPage path="/features">
       <PageHero
         crumb="Features"
-        kicker="Source-bound reference"
-        title="Every feature, and how it actually works"
-        lead="The short version is on the home page. This is the engineering reference — including the formulas, limits and constants your targets are computed from, read straight out of the application's source at build time."
+        kicker="Training · Food · Progress"
+        title="Every feature in your training day"
+        lead="Build a home workout around your equipment, photograph lunch and check your protein before dinner. See how AquaZeroFit calculates your targets and tracks your week."
         secondary={{ to: '/', label: 'Back to overview' }}
       >
         {/* Full-width horizontal Corner Card Constant Strip */}

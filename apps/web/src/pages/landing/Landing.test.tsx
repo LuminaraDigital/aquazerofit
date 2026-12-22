@@ -58,15 +58,46 @@ afterEach(() => {
 });
 
 describe('Landing', () => {
+  it('opens the reader from desktop and mobile navigation', () => {
+    renderAt();
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    const links = within(nav).getAllByRole('link', { name: 'White Paper', hidden: true });
+    expect(links.map(link => link.getAttribute('href'))).toEqual(['/white-paper', '/white-paper']);
+    expect(links[0].closest('details')).toBeNull();
+    expect(links[1].closest('details')).toBeTruthy();
+  });
+
+  it('offers the white paper as a direct PDF download', () => {
+    renderAt();
+    const link = screen.getByRole('link', { name: /download white paper/i });
+    expect(link.getAttribute('href')).toBe('/AquaZeroFit-White-Paper.pdf');
+    expect(link.hasAttribute('download')).toBe(true);
+  });
+
   it('renders the hero for an anonymous web visitor', () => {
     renderAt();
 
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading.textContent).toMatch(/aquazerofit/i);
-    expect(heading.textContent).toMatch(/your day, measured/i);
-    // The brand line and the headline are separate words to a screen reader,
-    // not "coachingYour day".
-    expect(heading.textContent).toMatch(/coaching Your day/);
+    expect(heading.textContent).toMatch(/every day is fight camp/i);
+    expect(screen.getByRole('link', { name: /explore fighter coaches/i }).getAttribute('href')).toBe('/aqua-coach#roster');
+    for (const id of ['training', 'calculator', 'features', 'coach', 'screens']) {
+      expect(document.getElementById(id)).toBeTruthy();
+    }
+  });
+
+  it('opens with Akin and switches between the four new AI coaches', () => {
+    renderAt();
+    const choices = within(screen.getByRole('group', { name: /featured AI coaches/i }));
+    expect(choices.getAllByRole('button')).toHaveLength(5);
+    expect(screen.getByAltText('Akin Celsus').getAttribute('src')).toBe('/campaign/akin.webp');
+    for (const [id, name] of Object.entries({
+      rhys: 'Rhys Mercer', bjorn: 'Bjorn Halden', leon: 'Leon Tan', jisu: 'Ji-su Han',
+    })) {
+      fireEvent.click(choices.getByRole('button', { name }));
+      expect(screen.getByAltText(name).getAttribute('src')).toBe('/coaches/' + id + '/portrait-hd.webp');
+    }
+    fireEvent.click(choices.getByRole('button', { name: 'Akin Celsus' }));
+    expect(screen.getByAltText('Akin Celsus').getAttribute('src')).toBe('/campaign/akin.webp');
   });
 
   it('makes Telegram the primary action', () => {

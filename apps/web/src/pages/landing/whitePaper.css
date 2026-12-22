@@ -1,0 +1,47 @@
+.paper-reader {
+  padding: calc(4.75rem + env(safe-area-inset-top, 0px)) 12px 24px;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at center, #16343b, transparent 72%);
+}
+.paper-toolbar, .paper-controls {
+  margin: auto;
+  max-width: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+}
+.paper-stage { perspective: 1400px; }
+.paper-sheet {
+  position: relative;
+  width: min(100%, 680px, max(320px, calc((100svh - 234px - env(safe-area-inset-top, 0px)) * 12 / 17)));
+  margin: auto;
+  box-shadow: 0 16px 45px #0006;
+  touch-action: pan-y pinch-zoom;
+}
+.paper-stage.paper-zoom { overflow-x: auto; }
+.paper-zoom .paper-sheet { width: clamp(680px, 95%, 960px); touch-action: auto; animation: none; }
+.paper-sheet img { width: 100%; height: auto; }
+.paper-edge, .paper-link { position: absolute; cursor: pointer; }
+.paper-edge { top: 0; height: 100%; width: 50%; }
+.paper-edge:only-of-type { width: 100%; }
+.paper-link:hover, .paper-link:focus-visible { background: #23dfda33; outline: 2px solid #008c87; }
+.paper-controls { max-width: 440px; padding-top: 8px; }
+.paper-controls button {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 50%; border: 1px solid #8babb2; font-size: 24px;
+}
+.paper-controls button:disabled { opacity: .35; }
+.paper-controls button:enabled:hover { background: #23dfda33; }
+.paper-controls select {
+  display: block; width: 100%; max-width: 280px; text-overflow: ellipsis;
+  text-align: center; font-size: 14px; padding: 4px; cursor: pointer; background: transparent;
+}
+.paper-controls option { background: #08171d; color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .paper-sheet { animation: paper-turn 360ms ease-out; transform-origin: left center; }
+  .paper-back { animation-name: paper-reverse; transform-origin: right center; }
+  @keyframes paper-turn { from { transform: rotateY(-40deg); opacity: .25; } }
+  @keyframes paper-reverse { from { transform: rotateY(40deg); opacity: .25; } }
+}

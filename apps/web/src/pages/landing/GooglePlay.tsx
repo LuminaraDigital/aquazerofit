@@ -39,7 +39,7 @@ const NATIVE_SCREENS: ReadonlyArray<{
     id: 'coach',
     title: 'Coaching with context',
     body: 'Aqua Coach and adaptive training plans respond to what you actually logged, with clinical boundaries always on screen.',
-    caption: '28 fighter personas',
+    caption: '32 fighter personas',
     alt: 'Android app Coach Akin chat screen displaying contextual advice under the persistent wellness disclaimer.',
   },
 ];
@@ -62,15 +62,15 @@ export default function GooglePlayPage() {
     <MarketingPage path="/google-play">
       <PageHero
         crumb="Google Play app"
-        kicker="Native Android · fit.aquazero.app"
+        kicker="AquaZeroFit for Android"
         title={
           <>
-            Your wellness coach,
+            Your training partner,
             <br />
             now on Google Play.
           </>
         }
-        lead="AquaZeroFit for Android is on Google Play: meal logging by photograph, barcode or search, targets computed from your own profile, home training and Aqua Coach, on the same account as the Mini App and the web."
+        lead="Scan a barcode while you shop, photograph dinner and log a home workout. Your targets, progress and fighter coach travel with you across Android, Telegram and the web."
         primary={
           <span className="self-start">
             <PlayStoreBadge placement="google-play-hero" />

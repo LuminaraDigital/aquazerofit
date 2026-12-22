@@ -172,25 +172,25 @@ describe('complete() vision-provider selection', () => {
     ]);
   });
 
-  it('orders a meal photo Groq then NVIDIA when those are the configured keys', async () => {
+  it('orders a meal photo NVIDIA then Groq when those are the configured keys', async () => {
     process.env.GROQ_API_KEY = 'groq-key';
     process.env.NVIDIA_API_KEY = 'nvidia-key';
     const { calls } = stubFetch((call) => {
       if (call.url.includes('nvidia.com')) {
-        return response(
-          200,
-          okBody(JSON.stringify({ items: [{ name: 'bacon', portion: 'two rashers', estimatedGrams: 40, confidence: 0.9 }] })),
-        );
+        return response(400, { error: 'rejected' });
       }
-      return response(400, { error: 'rejected' });
+      return response(
+        200,
+        okBody(JSON.stringify({ items: [{ name: 'bacon', portion: 'two rashers', estimatedGrams: 40, confidence: 0.9 }] })),
+      );
     });
 
     const result = await complete('visionPrimary', VISION_MESSAGES, { json: true, images: [IMAGE] });
 
-    expect(calls.map((call) => new URL(call.url).host)).toEqual(['api.groq.com', 'integrate.api.nvidia.com']);
-    expect(calls[0]!.body.model).toBe('qwen/qwen3.8-27b');
-    expect(calls[1]!.body.model).toBe('nvidia/nemotron-3.5-super-vl-120b-a12b');
-    expect(result.meta.provider).toBe('nvidia');
+    expect(calls.map((call) => new URL(call.url).host)).toEqual(['integrate.api.nvidia.com', 'api.groq.com']);
+    expect(calls[0]!.body.model).toBe('nvidia/nemotron-3.5-super-vl-120b-a12b');
+    expect(calls[1]!.body.model).toBe('qwen/qwen3.8-27b');
+    expect(result.meta.provider).toBe('groq');
     expect(result.meta.degraded).toBe(false);
   });
 
@@ -332,7 +332,7 @@ describe('lane deadlines', () => {
     expect(result.meta.degradedReason).toBe('deadline_exceeded');
   });
 
-  it('reads AI_VISION_DEADLINE_MS and still reserves a hop for NVIDIA', async () => {
+  it('reads AI_VISION_DEADLINE_MS and still reserves a hop for Groq', async () => {
     vi.useFakeTimers();
     process.env.AI_VISION_DEADLINE_MS = '20000';
     process.env.GROQ_API_KEY = 'groq-key';
@@ -343,7 +343,7 @@ describe('lane deadlines', () => {
       vi.fn((url: string, init: { body: string; signal: AbortSignal }) => {
         const target = String(url);
         calls.push(target);
-        if (target.includes('groq.com')) return hangUntilAbort(target, init);
+        if (target.includes('nvidia.com')) return hangUntilAbort(target, init);
         return Promise.resolve(
           response(200, okBody(JSON.stringify({ items: [{ name: 'bacon', portion: 'two rashers', estimatedGrams: 40, confidence: 0.9 }] }))),
         );
@@ -365,15 +365,15 @@ describe('lane deadlines', () => {
       },
     );
 
-    // Half the photo budget is held for NVIDIA, so Groq must already have
+    // Half the photo budget is held for Groq, so NVIDIA must already have
     // yielded before the old shared 12s chat cap would have killed the lane.
     await vi.advanceTimersByTimeAsync(CHAT_DEADLINE_MS);
     const result = await pending;
     expect(settled).toBe(true);
-    expect(result.meta.provider).toBe('nvidia');
+    expect(result.meta.provider).toBe('groq');
     expect(result.meta.degraded).toBe(false);
-    expect(calls[0]).toContain('groq.com');
-    expect(calls.some((url) => url.includes('nvidia.com'))).toBe(true);
-    expect(calls.filter((url) => url.includes('groq.com'))).toHaveLength(1);
+    expect(calls[0]).toContain('integrate.api.nvidia.com');
+    expect(calls.some((url) => url.includes('groq.com'))).toBe(true);
+    expect(calls.filter((url) => url.includes('nvidia.com'))).toHaveLength(1);
   });
 });

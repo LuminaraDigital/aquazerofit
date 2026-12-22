@@ -59,7 +59,7 @@ export function HoloFighterCard({
         {/* Full-body cutout lifted in 3D space */}
         <span className="lp-z-2 relative -mt-5 flex h-48 w-full items-end justify-center px-3">
           <img
-            src={coach.art.portrait}
+            src={coach.art.portrait.replace('.webp', '-hd.webp')}
             alt=""
             aria-hidden="true"
             width={600}

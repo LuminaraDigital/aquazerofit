@@ -358,17 +358,17 @@ export const AQUA_CHARACTER = {
   title: 'Coach Akin',
   tagline: 'Measured days. Grounded coaching.',
   /** Default full-body pose (idle / standing). */
-  characterUrl: '/akin-idle.jpg',
+  characterUrl: '/coaches/akin/portrait-hd.webp',
   /** Alias kept for older call sites; same as idle. */
-  markUrl: '/akin-idle.jpg',
-  markUrl2x: '/akin-idle.jpg',
+  markUrl: '/coaches/akin/portrait-hd.webp',
+  markUrl2x: '/coaches/akin/portrait-hd.webp',
   /** AZ monogram for app chrome / wordmark pairing. */
   brandMarkUrl: '/logo.png',
   /** Pose sheet for interactive Akin stage. */
   poses: {
-    idle: { url: '/akin-idle.jpg', label: 'Ready', hint: 'Standing by' },
-    guard: { url: '/akin-guard.jpg', label: 'Guard', hint: 'Training focus' },
-    lift: { url: '/akin-lift.jpg', label: 'Lift', hint: 'Strength work' },
+    idle: { url: '/coaches/akin/portrait-hd.webp', label: 'Ready', hint: 'Standing by' },
+    guard: { url: '/coaches/akin/guard.webp', label: 'Guard', hint: 'Training focus' },
+    lift: { url: '/coaches/akin/lift.webp', label: 'Lift', hint: 'Strength work' },
   },
   /** True once enough poses exist for sticker / share loops. */
   stickerReady: true,

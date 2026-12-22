@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import {
+  COACHES,
   CHAT_HISTORY_MAX_TURNS,
   CRISIS_SIGNPOST,
   MEMORY_EXTRACTION_MAX_FACTS_PER_TURN,
@@ -48,6 +49,16 @@ afterEach(() => {
 });
 
 describe('Aqua Coach page', () => {
+  it('shows the full coach lineup separately from the three guest illustrations', () => {
+    const { container } = renderPage();
+    fireEvent.click(screen.getByRole('button', { name: /reveal all/i }));
+    for (const coach of COACHES) {
+      expect(container.querySelector('#roster img[src="/coaches/' + coach.id + '/portrait-hd.webp"]')).toBeTruthy();
+    }
+    expect(container.querySelectorAll('#guests figure > img')).toHaveLength(3);
+    expect(container.querySelectorAll('#guests button[aria-label^="Enlarge"]')).toHaveLength(3);
+  });
+
   it('publishes every classifier label the guardrails apply', () => {
     renderPage();
 

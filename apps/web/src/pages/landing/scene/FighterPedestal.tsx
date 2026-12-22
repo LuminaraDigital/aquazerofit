@@ -1,3 +1,4 @@
+import { PortraitView } from '../PortraitView';
 /**
  * Canonical 3D full-body fighter pedestal shared by CornerStage (`/`) and
  * FighterLockerRoom (`/aqua-coach`).
@@ -30,7 +31,7 @@ export function FighterPedestal({
   const { ref, handlers } = usePointerTilt<HTMLDivElement>({ maxTilt: 6 });
   const ink = coachInkOnDark(coach.colour);
   const portraitSrc =
-    showVariant && coach.art.variant ? coach.art.variant : coach.art.portrait;
+    (showVariant && coach.art.variant ? coach.art.variant : coach.art.portrait).replace('.webp', '-hd.webp');
 
   return (
     <div className="flex h-full flex-col rounded-card border border-outline-variant/75 bg-surface-container-low p-4">
@@ -73,6 +74,7 @@ export function FighterPedestal({
           {...handlers}
           className="lp-tilt-plane group relative flex h-full flex-col items-center justify-end rounded-xl border border-outline-variant/50 bg-surface px-3 pt-4"
         >
+          <PortraitView src={portraitSrc} name={coach.name} />
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
             <div className="h-0.5 w-full" style={{ backgroundColor: coach.colour }} />
             <div

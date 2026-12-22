@@ -17,11 +17,11 @@ import { ScrollProgressRail } from './motion';
 
 /** In-page sections of the landing route. */
 export const NAV_LINKS = [
-  { href: '#calculator', label: 'Targets' },
-  { href: '#screens', label: 'Screens' },
-  { href: '#features', label: 'How it works' },
-  { href: '#coach', label: 'Coach' },
-  { href: '#safety', label: 'Safety' },
+  { href: '#training', label: 'Training' },
+  { href: '#features', label: 'Nutrition' },
+  { href: '#coach', label: 'Fighter coaches' },
+  { href: '#screens', label: 'Inside the app' },
+  { href: '#calculator', label: 'Calculator' },
 ];
 
 /** Dedicated product routes shown on sub-pages and the mobile nav drawer. */
@@ -31,6 +31,7 @@ const PRODUCT_ROUTES = [
   { to: '/aqua-coach', label: 'Aqua Coach' },
   { to: '/safety', label: 'Safety' },
   { to: '/google-play', label: 'Android' },
+  { to: '/white-paper', label: 'White Paper' },
 ] as const;
 
 const FOOTER_PRODUCT: Array<{ label: string; to?: string; href?: string }> = [
@@ -74,6 +75,12 @@ export function CtaButton({
   );
 }
 
+function TelegramIcon() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M21.8 3.4 18.6 20c-.2 1-1 1.2-1.8.7l-6.3-4.6 7.1-7.2c.4-.5-.1-.7-.6-.4L8 14.3l-5.4-1.8c-1-.3-1-1 .2-1.5L20.4 3q1.7-.7 1.4.4Z" />
+  </svg>;
+}
+
 export function TelegramCta({
   children,
   variant = 'primary',
@@ -93,9 +100,7 @@ export function TelegramCta({
       data-variant={variant}
       className={`${CTA_BASE} ${ctaStyles(variant)} ${className}`}
     >
-      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-        send
-      </span>
+      <TelegramIcon />
       {children ?? 'Open in Telegram'}
     </a>
   );
@@ -218,41 +223,41 @@ export function TopBar({ onLanding = false }: { onLanding?: boolean }) {
               className="h-6 w-6 object-contain sm:h-8 sm:w-8"
               aria-hidden="true"
             />
-            <span className="font-heading text-[17px] font-bold tracking-[0.02em] text-primary sm:text-[20px]">
-              AquaZeroFit
+            <span className="font-heading text-[17px] font-bold tracking-[0.02em] text-on-surface sm:text-[24px]">
+              AquaZero<span className="text-primary-fixed-dim">Fit</span>
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-6 lg:flex">
-            {onLanding
-              ? NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={sectionHref(link.href, true)}
-                      className="inline-flex min-h-[44px] items-center text-[14px] text-on-surface-variant transition-colors duration-150 hover:text-on-surface"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))
-              : PRODUCT_ROUTES.map((route) => {
-                  const active = pathname === route.to;
-                  return (
-                    <li key={route.to}>
-                      <Link
-                        to={route.to}
-                        aria-current={active ? 'page' : undefined}
-                        className={`inline-flex min-h-[44px] items-center text-[14px] transition-colors duration-150 ${
-                          active
-                            ? 'font-semibold text-primary'
-                            : 'text-on-surface-variant hover:text-on-surface'
-                        }`}
-                      >
-                        {route.label}
-                      </Link>
-                    </li>
-                  );
-                })}
+          <ul className="hidden items-center gap-3 whitespace-nowrap lg:flex min-[1160px]:gap-6">
+            {onLanding && NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={sectionHref(link.href, true)}
+                  className="inline-flex min-h-[44px] items-center text-[14px] text-on-surface-variant transition-colors duration-150 hover:text-on-surface"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            {PRODUCT_ROUTES.map((route) => {
+              if (onLanding && route.to !== '/white-paper') return null;
+              const active = pathname === route.to;
+              return (
+                <li key={route.to}>
+                  <Link
+                    to={route.to}
+                    aria-current={active ? 'page' : undefined}
+                    className={`inline-flex min-h-[44px] items-center text-[14px] transition-colors duration-150 ${
+                      active
+                        ? 'font-semibold text-primary'
+                        : 'text-on-surface-variant hover:text-on-surface'
+                    }`}
+                  >
+                    {route.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -274,9 +279,7 @@ export function TopBar({ onLanding = false }: { onLanding?: boolean }) {
                   : 'bg-primary-fixed-dim azf-cta-text hover:brightness-110'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                send
-              </span>
+              <TelegramIcon />
               <span>
                 <span className="max-[379px]:sr-only">Open in </span>Telegram
               </span>
@@ -293,11 +296,9 @@ export function TopBar({ onLanding = false }: { onLanding?: boolean }) {
                 aria-label="Navigation menu"
                 className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-outline/80 text-on-surface hover:border-primary [&::-webkit-details-marker]:hidden"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  menu
-                </span>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" strokeWidth="2" /></svg>
               </summary>
-              <div className="absolute right-0 mt-2 w-56 rounded-card border border-outline-variant/80 bg-surface-container p-2">
+              <div className="absolute right-0 mt-2 max-h-[calc(100dvh-5rem)] w-56 overflow-y-auto rounded-card border border-outline-variant/80 bg-surface-container p-2">
                 <ul className="divide-y divide-outline-variant/40">
                   {PRODUCT_ROUTES.map((route) => {
                     const active = pathname === route.to;

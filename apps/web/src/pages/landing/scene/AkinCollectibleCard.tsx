@@ -47,15 +47,23 @@ export function AkinCollectibleCard({ className = '' }: { className?: string }) 
             }`}
           >
             <img
-              src="/cards/akin-divinus.webp"
+              src="/coaches/akin/variant-hd.webp"
               alt="Akin Celsus, Divinus — AZH-001 Middleweight fighter card"
-              width={750}
-              height={1050}
+              width={1024}
+              height={1536}
               loading="eager"
               {...fetchPriorityHigh(true)}
               decoding="async"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain pb-16 pt-14"
+              style={{ background: 'radial-gradient(ellipse at 50% 50%, #195265, #091620 72%)' }}
             />
+            <div aria-hidden="true" className="absolute inset-x-4 top-4 flex items-center justify-between font-heading uppercase">
+              <span className="text-2xl font-bold text-white">Akin Celsus</span>
+              <span className="text-sm tracking-widest text-primary-fixed-dim">Divinus</span>
+            </div>
+            <span aria-hidden="true" className="absolute bottom-6 left-4 font-heading text-sm uppercase tracking-widest text-white">
+              Middleweight
+            </span>
             <span className="lp-holo-foil pointer-events-none absolute inset-0" aria-hidden="true" />
             <span className="lp-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
             <button

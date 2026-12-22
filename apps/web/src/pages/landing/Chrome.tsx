@@ -75,6 +75,12 @@ export function CtaButton({
   );
 }
 
+function TelegramIcon() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M21.8 3.4 18.6 20c-.2 1-1 1.2-1.8.7l-6.3-4.6 7.1-7.2c.4-.5-.1-.7-.6-.4L8 14.3l-5.4-1.8c-1-.3-1-1 .2-1.5L20.4 3q1.7-.7 1.4.4Z" />
+  </svg>;
+}
+
 export function TelegramCta({
   children,
   variant = 'primary',
@@ -94,9 +100,7 @@ export function TelegramCta({
       data-variant={variant}
       className={`${CTA_BASE} ${ctaStyles(variant)} ${className}`}
     >
-      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-        send
-      </span>
+      <TelegramIcon />
       {children ?? 'Open in Telegram'}
     </a>
   );

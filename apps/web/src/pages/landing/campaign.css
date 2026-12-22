@@ -75,7 +75,11 @@
 .camp-intro h1 { font:800 clamp(68px,8.25vw,110px)/.96 FightBarlow,'Barlow Condensed Fallback',sans-serif; letter-spacing:-.012em; margin:20px 0 0 -.02em; }
 .camp-intro h1 span { color:var(--sea); }
 .camp-summary { margin:22px 0 26px; max-width:450px; font:450 clamp(17px,1.5vw,20px)/1.46 FightSans,sans-serif; color:#334653; }
-.camp-intro > div { gap:22px; }
+.camp-intro { display:flex; flex-wrap:wrap; align-content:center; align-items:center; column-gap:16px; }
+.camp-intro > :is(p,h1) { flex-basis:100%; }
+.camp-intro > div { display:contents; }
+.camp-intro > div > div { align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.camp-intro > div > a[href*="play.google"] { margin-bottom:12px; }
 .camp-intro a[data-variant],.camp-intro a[href*="register"] { color:var(--ink); padding:0 22px; border-radius:40px; font-weight:700; min-height:54px; }
 .camp-intro a[data-variant="primary"] { background:var(--ink); color:white; }
 .camp-intro a[data-variant="primary"]:hover { background:var(--sea); }
@@ -83,8 +87,8 @@
 .camp-intro a[href*="register"]::after { content:'↗'; font-size:18px; }
 .camp-intro a[href*="register"]:hover,.camp-reel:hover { color:var(--sea); }
 .camp-intro a[href*="play.google"] img { height:40px; }
-.camp-reel { position:absolute; margin:-42px 0 0 156px; display:flex; gap:8px; align-items:center; min-height:44px; font:600 14px FightSans,sans-serif; }
-.camp-intro > div:has(> a:first-child) + .camp-reel { position:static; margin:12px 0 0; }
+.camp-reel { position:static; display:flex; gap:8px; align-items:center; min-height:44px; font:600 14px FightSans,sans-serif; }
+
 .camp-photo { position:relative; isolation:isolate; clip-path:inset(0 -30% 0 -20%); }
 .camp-disc { position:absolute; top:12%; width:98%; left:10%; aspect-ratio:1; background:#49dded; border-radius:50%; }
 .camp-athlete { position:absolute; width:115%; max-width:none; left:3%; top:4%; }
@@ -128,12 +132,12 @@
   .camp-kicker { font-size:10px; letter-spacing:.12em; }
   .camp-intro h1 { font-size:clamp(54px,14.8vw,84px); margin-top:14px; }
   .camp-summary { margin:16px 0 18px; font-size:16px; }
-  .camp-intro > div { gap:12px; }
+  .camp-intro { column-gap:12px; }
   .camp-intro > div > div { flex-direction:row; gap:6px; }
   .camp-intro a[data-variant],.camp-intro a[href*="register"] { font-size:clamp(11px,3.45vw,15px); padding:0 10px; gap:5px; }
-  .camp-intro a[href*="register"] { padding:0 2px; }
+  .camp-intro a[href*="register"] { padding:0 12px; }
   .camp-intro a[href*="play.google"] img { height:34px; }
-  .camp-reel { margin:-39px 0 0 134px; font-size:13px; }
+  .camp-reel { font-size:13px; }
   .camp-photo { aspect-ratio:1/.87; max-width:450px; margin:12px auto 0; }
   .camp-phone { width:32%; left:4%; }
   .camp-disc { width:94%; left:9%; }

@@ -169,17 +169,17 @@ describe('FighterLockerRoom', () => {
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`reveal all ${COACHES.length}`, 'i') }));
     expect(screen.getByText(`Showing ${COACHES.length} of ${COACHES.length} fighters`)).toBeTruthy();
 
+    const reactions = within(screen.getByRole('group', { name: 'Reaction event' }));
     // Check every reaction tab interpolates cleanly without raw `{n}` or `{name}` tokens.
     for (const label of ['7-day rhythm', 'Rest day', 'Level up', 'Greeting']) {
-      fireEvent.click(screen.getByRole('button', { name: label }));
+      fireEvent.click(reactions.getByRole('button', { name: label }));
       const quote = container.querySelector('blockquote');
       expect(quote?.textContent).toBeTruthy();
       expect(quote?.textContent).not.toMatch(/\{n\}|\{name\}/);
     }
 
-    // Filter to Striking and pick King.
-    fireEvent.click(screen.getByRole('button', { name: 'Striking' }));
     const group = screen.getByRole('group', { name: /filter fighters/i });
+    fireEvent.click(within(group).getByRole('button', { name: 'Striking' }));
     expect(within(group).getByRole('button', { name: 'Striking' }).getAttribute('aria-pressed')).toBe('true');
   });
 });

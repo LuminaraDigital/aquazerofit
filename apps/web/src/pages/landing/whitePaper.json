@@ -1,0 +1,373 @@
+[
+  {
+    "title": "Why a rest day counts",
+    "text": "AquaZeroFit\nWHITE PAPER    /    01\nWHY A REST DAY\nCOUNTS.\nInside the game that rewards showing up\nFood, training and AI coaching in AquaZeroFit\nDECEMBER 2026\nAQUAZEROFIT.COM",
+    "links": []
+  },
+  {
+    "title": "Abstract & contents",
+    "text": "AQUAZEROFIT\nABSTRACT & CONTENTS\n02\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nWHAT SHOULD A GAME REWARD?\nGive someone points for lifting more and the game asks for a\nheavier bar. Give them points for eating less and every meal\nbecomes a penalty. A wellness app has to choose its rules\ncarefully.\nAquaZeroFit gives people a fighter to train with and a record of the work\nthey do. A meal, a workout and a day of recovery can all move a player\nforward. The same breakfast earns the same experience points whether\nit is a bowl of oats or a full plate of eggs.\nIN THIS PAPER\n03\nTwo days with Maya\n04\nFrom a photograph to a meal log\n05\nHow the calculator works\n06\nTraining with a change of plan\n07\nThe scoring rules\n08\nMeet the corner team\n09\nWhat the AI can decide\n10\nConsent and data controls\n11\nAccess, credits and Telegram Stars\n12\nTry it and check the sources",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      },
+      {
+        "target": 3,
+        "label": "03 Two days with Maya",
+        "bounds": [
+          6.667,
+          52.794,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 4,
+        "label": "04 From a photograph to a meal log",
+        "bounds": [
+          6.667,
+          56.324,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 5,
+        "label": "05 How the calculator works",
+        "bounds": [
+          6.667,
+          59.853,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 6,
+        "label": "06 Training with a change of plan",
+        "bounds": [
+          6.667,
+          63.382,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 7,
+        "label": "07 The scoring rules",
+        "bounds": [
+          6.667,
+          66.912,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 8,
+        "label": "08 Meet the corner team",
+        "bounds": [
+          6.667,
+          70.441,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 9,
+        "label": "09 What the AI can decide",
+        "bounds": [
+          6.667,
+          73.971,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 10,
+        "label": "10 Consent and data controls",
+        "bounds": [
+          6.667,
+          77.5,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 11,
+        "label": "11 Access, credits and Telegram Stars",
+        "bounds": [
+          6.667,
+          81.029,
+          86.667,
+          2.941
+        ]
+      },
+      {
+        "target": 12,
+        "label": "12 Try it and check the sources",
+        "bounds": [
+          6.667,
+          84.559,
+          86.667,
+          2.941
+        ]
+      }
+    ]
+  },
+  {
+    "title": "A player story",
+    "text": "AQUAZEROFIT\nA PLAYER STORY\n03\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nTHE SHIFT RAN LATE.\nANDROID    /    TODAY\nMONDAY    /    7.40 PM\nMaya gets home just as her boxing\nclass starts across town. Her\ngloves are still in the boot. She has\ntwenty minutes before dinner.\nShe opens AquaZeroFit, finds shadow\nboxing and clears a space beside the\ncouch. She logs the session and dinner.\nThat is her whole first day.\nTUESDAY    /    8.10 AM\nAt breakfast she logs her toast and a\nglass of water. She takes the day off\ntraining. She asks Akin how much\nprotein she has logged. He can draw on\nthe breakfast she confirmed. By\nbedtime she has reached level two.\nMaya is a fictional example. The Android screens throughout this paper use demo\naccounts and illustrate individual features.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Nutrition",
+    "text": "AQUAZEROFIT\nNUTRITION\n04\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nTHE CAMERA MISSED THE OIL.\n01   /   Take a photograph\nThe eggs and avocado are easy to see. The oil\nin the pan is harder to spot. With consent, the\nphoto feature proposes foods and portions\nfor Maya to review.\n02   /   Correct the draft\nMaya searches for the oil and changes two\nslices of toast to one. A camera cannot weigh\na slice or see every ingredient. She can also\nenter the meal manually.\n03   /   Confirm the entry\nOnly confirmation puts the photo draft into\nher log. The app scales each food’s values per\n100 g to the portion she accepts.\nANDROID    /    CAPTURE",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Target calculation",
+    "text": "AQUAZEROFIT\nTARGET CALCULATION\n05\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nWHERE THE NUMBERS COME FROM\nANDROID    /    NUTRITION\nThe website calculator and the API\nuse the same formula. Try this\nfictional maintenance profile to see\nthe arithmetic.\nResting energy\nThe Mifflin-St Jeor equation uses\nweight, height, age and a sex offset. For\n70 kg, 168 cm, age 30 and the female\noffset, the calculation is\n700 + 1,050 - 150 - 161 = 1,439\nActivity and goal\nModerate activity multiplies the\nestimate by 1.55. Maintenance adds no\nadjustment. Rounded to a whole\nnumber, the result is\n2,230 kcal / day\nThe calculator applies a minimum to the final energy target. The result is a\npopulation-based estimate. Individual needs vary. The screen shows a separate demo\nprofile.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Training",
+    "text": "AQUAZEROFIT\nTRAINING\n06\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nA SMALLER SESSION STILL FITS.\nANDROID    /    WORKOUTS\nStart with the plan\nA planned strength session gives you a\nplace to start. Look at the exercises,\nthe sets and the equipment before\ncommitting your evening.\nChange the session\nWhen the gym is out of reach, browse\nthe library for a movement that fits the\nspace you have. Maya picks shadow\nboxing because she can practise her\nfootwork without a bag.\nKeep an honest record\nLog what you actually did. The workout\naward is the same whether the session\ninvolved a barbell or an empty patch of\ncarpet.\nA useful question for your coach\n“I have ten minutes and no gear. What can I practise?”",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Progression",
+    "text": "AQUAZEROFIT\nPROGRESSION\n07\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nTWO DAYS, ONE LEVEL UP.\nExperience points (XP) come from recorded activity. Here is Maya’s\ncomplete score, starting at zero.\nACTIVITY\nMON\nTUE\nFirst entry of the day\n20\n20\nOne logged meal\n10\n10\nOne completed workout\n30\n0\nWater logged\n0\n5\nRecovery bonus\n0\n15\nDaily total\n60\n50\n0 XP\n75  /  LEVEL 2\n225  /  LEVEL 3\n110 XP   /   Maya finishes Tuesday at level 2.\nA recovery day requires a workout in the previous two days, no workout\ntoday and a meal, water or weight entry today. An empty day adds nothing. A\nweigh-in earns 15 XP regardless of the reading.\nOnly the first four meals, two workouts, one water entry and one weigh-in\nscore each day. The daily ceiling is 150 XP. These limits give a player a reason\nto come back tomorrow without a reason to keep logging tonight.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Fighter coaches",
+    "text": "AQUAZEROFIT\nFIGHTER COACHES\n08\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nWHO IS IN YOUR CORNER?\nTone matters when you ask for help. Pick a fictional AI coach whose\nvoice you would want to hear on the walk home after a difficult\nsession.\nAkin Celsus\nSTRIKING   /   FREE\nThe Melbourne striker brings the energy of a training\npartner. He is just as ready to celebrate your return\nafter a week away.\nSumo\nGRAPPLING   /   FREE\nA joyful veteran of the sumo ring who makes a first\nsession feel like an occasion. Try him when you are\nstarting from scratch.\nAnderson Pike\nSTRENGTH   /   LEVEL 3\nQuiet and methodical, Anderson puts form first. At\n225 XP, Maya can bring him into her corner without\npaying.\nChanging coaches changes the conversation. The scoring rules stay the same.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "System design",
+    "text": "AQUAZEROFIT\nSYSTEM DESIGN\n09\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nWHO GETS THE FINAL SAY?\nSuppose Maya asks for a breakfast idea before training. She has\nsaved a peanut allergy. Three different decisions sit behind the\nanswer.\nSOFTWARE\nFilter the options\nWhen choosing recipes, the service excludes recorded\nallergen matches. A coach persona cannot waive that\nfilter.\nAI COACH\nExplain the choice\nThe coach can describe a suitable option in everyday\nlanguage. The model can make mistakes or miss an\ningredient.\nPLAYER\nCheck the ingredients\nMaya checks labels and preparation details, including\npossible cross-contact. She decides what to eat and\nwhat to log.\nWHEN AN AI PROVIDER IS UNAVAILABLE\nThe service can fall back to a rule-based response. If a paid AI request\nfalls back to this reduced mode, the system releases the reserved\ncredits. Manual logs and the target calculator work independently of the\nmodel.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Privacy & limits",
+    "text": "AQUAZEROFIT\nPRIVACY & LIMITS\n10\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nWHAT YOUR COACH REMEMBERS\nANDROID    /    COACH CHAT\nBefore you share\nAI features require consent. Relevant\ninformation, such as a meal photo or\nchat context, may go to an external\nmodel provider. Keep unrelated details\nout of frame.\nAfter the conversation\nIf your coach proposes remembering\nthat you train at home, you choose\nwhether to approve it. You can remove\nsaved facts individually or clear them\ntogether.\nAfter a photo\nThe service strips photo metadata and\nnormally deletes the image within a\nday of analysis. You can opt in to\nlonger retention to improve\nrecognition.\nAquaZeroFit is for general wellness. It cannot diagnose an injury, prescribe treatment or\ncertify that a meal is safe. Ask a qualified healthcare professional about individual\nmedical needs.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Access & business model",
+    "text": "AQUAZEROFIT\nACCESS & BUSINESS MODEL\n11\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nWHAT DOES A PLAYER PAY FOR?\nMaya can keep logging meals and training after her daily AI\nallowance runs out. The paid tier is designed for people who want\nto use the coach or photo analysis more often.\n10\nFREE\nAI credits per day\n60\nPREMIUM\nAI credits per day\nHow the allowance works\nDifferent AI tasks can cost different amounts. Credits track usage. The\nservice records transactions and calculates the balance from their history.\nCheck the price and billing period shown at checkout before subscribing.\nWhat Telegram Stars unlock\nWhere enabled, a player can spend Telegram Stars to access a locked coach\nearly. Every level-locked coach also has a path through play. Paying for\naccess does not add XP to the player’s record.\nWhat stays inside the game\nXP measures activity. AI credits cover feature use. Telegram Stars are a\npayment option. AquaZeroFit offers no cryptocurrency or investment in this\npaper, and makes no promise of a future token or financial return.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Getting started & references",
+    "text": "AQUAZEROFIT\nGETTING STARTED & REFERENCES\n12\nPRODUCT WHITE PAPER     /     DEC 2026\nCONTENTS\nSTART WITH ONE ENTRY.\nOpen the app where you already spend time. Pick a coach and log\nsomething ordinary. Tomorrow, ask a question about the day you\nactually had.\nOpen Telegram\nUse the browser\nExplore Android\nCHECK THE WORK\nThe software is published under AGPL-3.0-or-later. The links below open the\nproduct rules, implementation and terms. Live features and purchase options\ndepend on the platform and service configuration.\n01    Scoring and levels\n02    Energy calculation\n03    Fighter roster\n04    Safety and limits\n05    Privacy notice\n06    Terms and allowances\nAquaZeroFit\nAndroid captures and character artwork from the AquaZeroFit project.",
+    "links": [
+      {
+        "target": 2,
+        "label": "CONTENTS",
+        "bounds": [
+          78.125,
+          94.118,
+          15.625,
+          3.235
+        ]
+      },
+      {
+        "target": "https://t.me/AquaZeroFitBot/app",
+        "label": "Open Telegram",
+        "bounds": [
+          6.667,
+          29.853,
+          14.902,
+          2.647
+        ]
+      },
+      {
+        "target": "https://aquazerofit.com/sign-in?mode=register",
+        "label": "Use the browser",
+        "bounds": [
+          37.917,
+          29.853,
+          15.927,
+          2.647
+        ]
+      },
+      {
+        "target": "https://aquazerofit.com/google-play",
+        "label": "Explore Android",
+        "bounds": [
+          69.375,
+          29.853,
+          15.569,
+          2.647
+        ]
+      },
+      {
+        "target": "https://github.com/LuminaraDigital/aquazerofit/blob/main/packages/shared/src/gamification.ts",
+        "label": "01 Scoring and levels",
+        "bounds": [
+          6.667,
+          70.294,
+          21.887,
+          2.647
+        ]
+      },
+      {
+        "target": "https://github.com/LuminaraDigital/aquazerofit/blob/main/packages/shared/src/targets.ts",
+        "label": "02 Energy calculation",
+        "bounds": [
+          50.833,
+          70.294,
+          22.733,
+          2.647
+        ]
+      },
+      {
+        "target": "https://github.com/LuminaraDigital/aquazerofit/blob/main/packages/shared/src/coaches.ts",
+        "label": "03 Fighter roster",
+        "bounds": [
+          6.667,
+          75.0,
+          18.098,
+          2.647
+        ]
+      },
+      {
+        "target": "https://aquazerofit.com/safety",
+        "label": "04 Safety and limits",
+        "bounds": [
+          50.833,
+          75.0,
+          21.185,
+          2.647
+        ]
+      },
+      {
+        "target": "https://aquazerofit.com/privacy",
+        "label": "05 Privacy notice",
+        "bounds": [
+          6.667,
+          79.706,
+          18.765,
+          2.647
+        ]
+      },
+      {
+        "target": "https://aquazerofit.com/terms",
+        "label": "06 Terms and allowances",
+        "bounds": [
+          50.833,
+          79.706,
+          26.533,
+          2.647
+        ]
+      }
+    ]
+  }
+]

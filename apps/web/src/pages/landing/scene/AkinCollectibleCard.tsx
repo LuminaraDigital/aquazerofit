@@ -47,15 +47,23 @@ export function AkinCollectibleCard({ className = '' }: { className?: string }) 
             }`}
           >
             <img
-              src="/cards/akin-divinus.webp"
-              alt="Akin Celsus, Divinus - AZH-001 Middleweight fighter card"
-              width={750}
-              height={1050}
+              src="/coaches/akin/variant-hd.webp"
+              alt="Akin Celsus, Divinus — AZH-001 Middleweight fighter card"
+              width={1024}
+              height={1536}
               loading="eager"
               {...fetchPriorityHigh(true)}
               decoding="async"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain pb-16 pt-14"
+              style={{ background: 'radial-gradient(ellipse at 50% 50%, #195265, #091620 72%)' }}
             />
+            <div aria-hidden="true" className="absolute inset-x-4 top-4 flex items-center justify-between font-heading uppercase">
+              <span className="text-2xl font-bold text-white">Akin Celsus</span>
+              <span className="text-sm tracking-widest text-primary-fixed-dim">Divinus</span>
+            </div>
+            <span aria-hidden="true" className="absolute bottom-6 left-4 font-heading text-sm uppercase tracking-widest text-white">
+              Middleweight
+            </span>
             <span className="lp-holo-foil pointer-events-none absolute inset-0" aria-hidden="true" />
             <span className="lp-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
             <button
@@ -107,14 +115,14 @@ export function AkinCollectibleCard({ className = '' }: { className?: string }) 
               </dl>
 
               <blockquote className="mt-3 border-l-2 border-primary-fixed-dim/60 pl-3 text-[13px] italic leading-relaxed text-on-surface">
-                “You&apos;re still here. That is the whole fight - showing up when it stops being
+                “You&apos;re still here. That is the whole fight — showing up when it stops being
                 exciting. Again.”
               </blockquote>
             </div>
 
             <div className="mt-3 flex items-center justify-between gap-2 border-t border-outline-variant/50 pt-3">
               <span className="text-[12px] leading-snug text-on-surface-variant">
-                Voice skin only - safety stays in code.
+                Voice skin only — safety stays in code.
               </span>
               <button
                 ref={backBtnRef}

@@ -279,6 +279,10 @@ class DefaultCoachVoiceEngine @Inject constructor(
         "fabio" -> PersonaVoiceProfile(pitch = 1.08f, speed = 1.02f) // Dynamic
         "kwon" -> PersonaVoiceProfile(pitch = 1.12f, speed = 1.12f) // Fast, sharp
         "randall" -> PersonaVoiceProfile(pitch = 1.10f, speed = 1.08f) // Dynamic, brisk
+        "rhys" -> PersonaVoiceProfile(pitch = 0.93f, speed = 1.04f)
+        "bjorn" -> PersonaVoiceProfile(pitch = 0.82f, speed = 0.9f)
+        "leon" -> PersonaVoiceProfile(pitch = 1.09f, speed = 1.08f)
+        "jisu" -> PersonaVoiceProfile(pitch = 0.97f, speed = 0.92f)
         "sanzo" -> PersonaVoiceProfile(pitch = 1.00f, speed = 0.95f) // Joyful, measured
         "kazushi" -> PersonaVoiceProfile(pitch = 0.92f, speed = 0.94f) // Wise, measured
         "george" -> PersonaVoiceProfile(pitch = 0.95f, speed = 0.96f) // Methodical

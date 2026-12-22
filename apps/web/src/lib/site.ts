@@ -1,6 +1,6 @@
 /**
- * Delivery configuration for the public site. The web app and Google Play are
- * the primary ways in. Telegram stays available as another surface.
+ * Delivery configuration for the two surfaces: web is marketing, Telegram is
+ * the product.
  *
  * This module deliberately imports NOTHING and reads no environment. It is
  * consumed twice - once by the browser bundle and once by `vite-plugins/seo.ts`,
@@ -125,11 +125,11 @@ export interface MarketingRoute {
 export const MARKETING_ROUTES: readonly MarketingRoute[] = [
   {
     path: '/',
-    title: 'AquaZeroFit: AI wellness on the web and Android',
+    title: 'AquaZeroFit | MMA-inspired fitness, nutrition and AI coaching',
     description:
-      'Photograph a meal and see it counted. Targets you could recompute by hand, adaptive home training, and a coach grounded in your day. On the web and Google Play. Telegram is another way in.',
+      'Track meals by photo, train at home and follow your progress with 32 AI fighter coaches. Start on Android, Telegram or the web.',
     summary:
-      'AquaZeroFit is an AI wellness coach for the web and for Android on Google Play. Photograph a meal and it is logged and counted. Your calorie, macro and hydration targets are computed from your own figures using published formulas you could recompute by hand. No invented numbers. Home training adapts to the equipment you actually have, and Aqua Coach answers from your real logged day inside strict wellness boundaries. AquaZeroFit provides general wellness and fitness support only; it does not provide medical diagnosis, treatment or professional healthcare advice. It is free software under the GNU AGPL v3. The same account also opens as a Telegram Mini App.',
+      'AquaZeroFit combines MMA-inspired fitness and nutrition on Android, Telegram and the web. Photograph a meal, check the suggested portions and confirm to log it. Your calorie, macro and hydration targets are computed from your own figures using published formulas you could recompute by hand. No invented numbers. Home training adapts to the equipment you actually have, and Aqua Coach answers from your real logged day inside strict wellness boundaries. AquaZeroFit provides general wellness and fitness support only; it does not provide medical diagnosis, treatment or professional healthcare advice. It is free software under the GNU AGPL v3, and it runs in an ordinary web browser as well, for anyone whose network or workplace blocks Telegram.',
     priority: 1,
   },
   {
@@ -142,6 +142,13 @@ export const MARKETING_ROUTES: readonly MarketingRoute[] = [
     priority: 0.8,
   },
   {
+    path: '/white-paper',
+    title: 'White Paper | AquaZeroFit',
+    description: 'Read Why a Rest Day Counts online or download the AquaZeroFit white paper. Explore training, nutrition, AI coaching and how recovery earns XP.',
+    summary: 'The AquaZeroFit white paper follows two days of training and recovery. Read all twelve pages online or download the PDF to explore meal logging, AI coaching, privacy controls and the rules behind each level.',
+    priority: 0.7,
+  },
+  {
     path: '/how-it-works',
     title: 'How it works: from meal photo to target | AquaZeroFit',
     description:
@@ -152,7 +159,7 @@ export const MARKETING_ROUTES: readonly MarketingRoute[] = [
   },
   {
     path: '/aqua-coach',
-    title: 'Aqua Coach: a coach that knows its limits | AquaZeroFit',
+    title: 'Meet the 32 AI fighter coaches | AquaZeroFit',
     description:
       'A conversational wellness coach grounded in your actual logged day, answering inside boundaries it will not cross. General wellness support only, never medical advice.',
     summary:

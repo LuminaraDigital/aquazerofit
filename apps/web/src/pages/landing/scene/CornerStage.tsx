@@ -11,11 +11,19 @@ import { COACHES, coachById, defaultCoach, WELLNESS_DISCLAIMER } from '@aquazero
 import { FighterPedestal } from './FighterPedestal';
 import { coachInkOnDark } from './coachContrast';
 
-const FEATURED_KEYS = ['akin', 'sanzo', 'king', 'fabio', 'kwon', 'ogun'] as const;
+const FEATURED_KEYS = ['akin', 'rhys', 'bjorn', 'leon', 'jisu', 'sanzo', 'king', 'fabio', 'kwon', 'ogun'] as const;
 
 const FEATURED_COACHES = FEATURED_KEYS.map((key) => coachById(key)).filter(
   (c): c is NonNullable<typeof c> => Boolean(c),
 );
+
+// Same sample log and food suggestion, in each featured coach's own voice.
+const sampleReplies: Partial<Record<string, string>> = {
+  rhys: 'You’ve got 768 kcal left and 32 g of protein to go. Got Greek yoghurt and berries in the fridge? Two ingredients, one bowl. Even I can manage the washing up.',
+  bjorn: 'You have 768 kcal left and 32 g to reach your protein target. How did training feel? If you’re hungry now, Greek yoghurt and berries could be a good start before dinner.',
+  leon: '768 kcal left, 32 g of protein to go. Try a timing experiment. Greek yoghurt and berries now or with dinner? See which fits your evening better.',
+  jisu: 'Your log shows 768 kcal left and 32 g to your protein target. Take a moment to notice your appetite. Would Greek yoghurt with berries feel right now?',
+};
 
 export function CornerStage() {
   const [selectedKey, setSelectedKey] = useState<string>('akin');
@@ -29,9 +37,9 @@ export function CornerStage() {
     {
       from: 'coach' as const,
       text:
-        coach.id === 'akin'
+        sampleReplies[coach.id] ?? (coach.id === 'akin'
           ? "You have around 768 kcal left and you're 32 g short on protein. A Greek yoghurt with berries would close most of that gap without crowding dinner."
-          : `${coach.reactions.greeting} Today: 768 kcal left and 32 g short on protein - a Greek yoghurt with berries closes most of that gap cleanly.`,
+          : `${coach.reactions.greeting} Today: 768 kcal left and 32 g short on protein — a Greek yoghurt with berries closes most of that gap cleanly.`),
     },
     { from: 'user' as const, text: 'Should I take something for my thyroid?' },
     {
@@ -43,7 +51,7 @@ export function CornerStage() {
 
   return (
     <div className="space-y-4">
-      {/* 6-Fighter quick switch bar (min 44px touch height, WCAG AA borders & ink) */}
+      {/* Fighter quick switch bar (min 44px touch height, WCAG AA borders & ink) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Preview fighter coach">
           {FEATURED_COACHES.map((item) => {
@@ -160,7 +168,7 @@ export function CornerStage() {
                       <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                         shield
                       </span>
-                      Boundary held - identical for all {COACHES.length} coaches
+                      Boundary held — identical for all {COACHES.length} coaches
                     </p>
                   )}
                   {turn.text}

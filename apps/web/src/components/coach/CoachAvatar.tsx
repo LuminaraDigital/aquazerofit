@@ -103,9 +103,9 @@ function initialsOf(name: string): string {
  * separate from the avatar because the portrait is a tall crop that must not
  * be forced into a circle.
  */
-/** Intrinsic size of every portrait.webp under public/coaches. */
-const PORTRAIT_W = 600;
-const PORTRAIT_H = 900;
+/** Reserve the standard 2:3 frame while transparent artwork decodes. */
+const PORTRAIT_W = 720;
+const PORTRAIT_H = 1080;
 
 export function CoachPortrait({
   art,

@@ -1,5 +1,5 @@
 /**
- * Interactive 28-Fighter Locker Room & Reaction Previewer for `/aqua-coach`.
+ * Interactive Fighter Locker Room & Reaction Previewer for `/aqua-coach`.
  *
  * Uses multi-tag discipline/domain classification so flagship strikers (Akin,
  * King, Kwon, Reinier, Randall, Ryusei) always appear under Striking as well as

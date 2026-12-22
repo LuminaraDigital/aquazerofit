@@ -11,6 +11,7 @@
 const EXACT_ROUTES = [
   '/',
   '/features',
+  '/white-paper',
   '/how-it-works',
   '/aqua-coach',
   '/safety',

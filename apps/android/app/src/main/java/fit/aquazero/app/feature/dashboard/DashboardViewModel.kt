@@ -25,6 +25,7 @@ import fit.aquazero.app.core.model.WellnessProfileDto
 import fit.aquazero.app.core.model.WorkoutSessionStatus
 import fit.aquazero.app.core.ui.CoachRoster
 import fit.aquazero.app.core.ui.NutritionFormat
+import fit.aquazero.app.core.ui.givenNameForGreeting
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -285,9 +286,7 @@ class DashboardViewModel @Inject constructor(
     private fun observeAccount() {
         viewModelScope.launch {
             data.user().collect { user ->
-                val firstName = user?.displayName?.trim()
-                    ?.substringBefore(' ')
-                    ?.takeIf(String::isNotEmpty)
+                val firstName = givenNameForGreeting(user?.displayName, user?.email)
                 _uiState.update { it.copy(firstName = firstName) }
             }
         }

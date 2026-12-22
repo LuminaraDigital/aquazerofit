@@ -69,16 +69,10 @@ export function CtaButton({
   onClick?: () => void;
 }) {
   return (
-    <Link to={to} onClick={onClick} className={`${CTA_BASE} ${ctaStyles(variant)}`}>
+    <Link to={to} onClick={onClick} data-variant={variant} className={`${CTA_BASE} ${ctaStyles(variant)}`}>
       {children}
     </Link>
   );
-}
-
-function TelegramIcon() {
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M21.8 3.4 18.6 20c-.2 1-1 1.2-1.8.7l-6.3-4.6 7.1-7.2c.4-.5-.1-.7-.6-.4L8 14.3l-5.4-1.8c-1-.3-1-1 .2-1.5L20.4 3q1.7-.7 1.4.4Z" />
-  </svg>;
 }
 
 export function TelegramCta({
@@ -100,7 +94,9 @@ export function TelegramCta({
       data-variant={variant}
       className={`${CTA_BASE} ${ctaStyles(variant)} ${className}`}
     >
-      <TelegramIcon />
+      <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+        send
+      </span>
       {children ?? 'Open in Telegram'}
     </a>
   );
@@ -140,12 +136,12 @@ export function AppCtas({
   return (
     <div className={`flex flex-col gap-4 ${centered ? 'items-center' : 'items-start'}`}>
       {android && badge}
-      <div className={`flex w-full flex-col gap-3 sm:flex-row ${centered ? 'sm:justify-center' : ''}`}>
-        <TelegramCta placement={placement} variant={android ? 'ghost' : 'primary'} />
-        <WebFallbackLink placement={placement} />
+      <div className={`flex w-full flex-col gap-3 sm:flex-row sm:items-center ${centered ? 'sm:justify-center' : ''}`}>
+        <WebFallbackLink placement={placement} variant={android ? 'ghost' : 'primary'} />
+        {!android && badge}
       </div>
+      <TelegramCta placement={placement} variant="ghost" />
       {note}
-      {!android && badge}
     </div>
   );
 }
@@ -279,7 +275,6 @@ export function TopBar({ onLanding = false }: { onLanding?: boolean }) {
                   : 'bg-primary-fixed-dim azf-cta-text hover:brightness-110'
               }`}
             >
-              <TelegramIcon />
               <span>
                 <span className="max-[379px]:sr-only">Open in </span>Telegram
               </span>

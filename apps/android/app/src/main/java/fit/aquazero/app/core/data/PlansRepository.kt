@@ -39,18 +39,24 @@ class PlansRepository @Inject constructor(
     /**
      * Refresh the current plan into Room.
      *
-     * `GET /plans/current` answers 404 when the account has no active plan.
-     * That is an empty result, so the cached current row is deleted and
-     * Workouts can show the empty state. A dropped connection or any other
-     * status leaves the cache in place: offline still shows the last plan,
-     * and a server error is not proof the plan is gone. Sessions and older
-     * plan rows stay either way.
+     * `GET /plans/current` answers 200 with `plan: null` when the account has
+     * no active plan (older servers used 404). Either way is an empty result,
+     * so the cached current row is deleted and Workouts can show the empty
+     * state. A dropped connection or any other status leaves the cache in
+     * place: offline still shows the last plan, and a server error is not
+     * proof the plan is gone. Sessions and older plan rows stay either way.
      */
-    suspend fun refreshCurrentPlan(): ApiResult<TrainingPlanDto> =
+    suspend fun refreshCurrentPlan(): ApiResult<TrainingPlanDto?> =
         when (val result = safeCall { plansApi.current() }) {
             is ApiResult.Success -> {
-                cachePlan(result.data.plan)
-                ApiResult.Success(result.data.plan)
+                val plan = result.data.plan
+                if (plan == null) {
+                    trainingDao.deleteCurrentPlan()
+                    ApiResult.Success(null)
+                } else {
+                    cachePlan(plan)
+                    ApiResult.Success(plan)
+                }
             }
             is ApiResult.Failure -> {
                 if (result is ApiResult.Failure.Api && result.httpStatus == HTTP_NOT_FOUND) {
@@ -64,8 +70,15 @@ class PlansRepository @Inject constructor(
     suspend fun generatePlan(request: GeneratePlanRequest): ApiResult<TrainingPlanDto> =
         when (val result = safeCall { plansApi.generate(request) }) {
             is ApiResult.Success -> {
-                cachePlan(result.data.plan)
-                ApiResult.Success(result.data.plan)
+                val plan = result.data.plan
+                if (plan == null) {
+                    ApiResult.Failure.Malformed(
+                        IllegalStateException("Plan generation returned no plan"),
+                    )
+                } else {
+                    cachePlan(plan)
+                    ApiResult.Success(plan)
+                }
             }
             is ApiResult.Failure -> result
         }

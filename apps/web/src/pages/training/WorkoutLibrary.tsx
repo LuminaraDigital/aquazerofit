@@ -672,6 +672,7 @@ export default function WorkoutLibrary() {
               label={c.label}
               active={category === c.key}
               onClick={() => setCategory(c.key)}
+              role="tab"
             />
           ))}
         </div>
@@ -688,6 +689,7 @@ export default function WorkoutLibrary() {
               tone="green"
               active={muscle === m.key}
               onClick={() => setMuscle(m.key)}
+              role="tab"
             />
           ))}
         </div>
@@ -702,6 +704,7 @@ export default function WorkoutLibrary() {
             tone="navy"
             active={equipment === ''}
             onClick={() => setEquipment('')}
+            role="tab"
           />
           {EQUIPMENT.filter((eq) => eq !== 'none').map((eq) => (
             <Chip
@@ -711,6 +714,7 @@ export default function WorkoutLibrary() {
               tone="navy"
               active={equipment === eq}
               onClick={() => setEquipment(eq)}
+              role="tab"
             />
           ))}
         </div>

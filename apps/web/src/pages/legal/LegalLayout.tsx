@@ -73,7 +73,7 @@ export function LegalPage({
                 Support:{' '}
                 <a
                   href={`mailto:${OPERATOR.supportEmail}`}
-                  className="text-primary hover:text-secondary"
+                  className="text-primary hover:text-secondary underline underline-offset-2"
                 >
                   {OPERATOR.supportEmail}
                 </a>

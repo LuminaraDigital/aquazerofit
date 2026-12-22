@@ -29,12 +29,15 @@ export function Chip({
   icon,
   active = false,
   onClick,
+  role,
 }: {
   label: string;
   tone?: ChipTone;
   icon?: string;
   active?: boolean;
   onClick?: () => void;
+  /** Set to "tab" when the chip sits in a tablist. */
+  role?: 'tab';
 }) {
   const styles = active ? TONE[tone].active : TONE[tone].idle;
   const base = `inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${styles}`;
@@ -54,8 +57,10 @@ export function Chip({
     return (
       <button
         type="button"
+        role={role}
         onClick={onClick}
-        aria-pressed={active}
+        aria-selected={role === 'tab' ? active : undefined}
+        aria-pressed={role === 'tab' ? undefined : active}
         className={`${base} focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-95`}
       >
         {content}

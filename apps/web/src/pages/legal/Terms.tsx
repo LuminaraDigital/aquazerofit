@@ -114,7 +114,7 @@ export default function TermsPage() {
             href={`${SOURCE_CODE_URL}/blob/main/SECURITY.md`}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-primary hover:text-secondary"
+            className="text-primary hover:text-secondary underline underline-offset-2"
           >
             security policy
           </a>{' '}
@@ -131,7 +131,7 @@ export default function TermsPage() {
         <P>
           Numbers presented as fact (your targets, your logged totals, your trends) are computed
           deterministically rather than generated, and the{' '}
-          <Link to="/safety" className="text-primary hover:text-secondary">
+          <Link to="/safety" className="text-primary hover:text-secondary underline underline-offset-2">
             safety page
           </Link>{' '}
           explains where that line sits.
@@ -159,7 +159,7 @@ export default function TermsPage() {
           The app has no button that cancels a Stripe subscription. To ask for a cancellation, email{' '}
           <Fact name="supportEmail" hint="support contact" /> or, in Telegram, send /paysupport to
           the bot. The bot replies with that email and a link to the{' '}
-          <Link to="/refund" className="text-primary hover:text-secondary">
+          <Link to="/refund" className="text-primary hover:text-secondary underline underline-offset-2">
             refund page
           </Link>
           . Premium runs through the end of the period on the last paid invoice. It ends when Stripe
@@ -221,7 +221,7 @@ export default function TermsPage() {
         </P>
         <P>
           The{' '}
-          <Link to="/privacy" className="text-primary hover:text-secondary">
+          <Link to="/privacy" className="text-primary hover:text-secondary underline underline-offset-2">
             privacy notice
           </Link>{' '}
           sets out what is collected and how long it is kept.
@@ -242,7 +242,7 @@ export default function TermsPage() {
             href={SOURCE_CODE_URL}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-primary hover:text-secondary"
+            className="text-primary hover:text-secondary underline underline-offset-2"
           >
             here
           </a>

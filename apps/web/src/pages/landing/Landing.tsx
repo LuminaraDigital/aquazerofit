@@ -118,7 +118,7 @@ function Hero({
           <p className="camp-kicker">MMA-inspired fitness &amp; nutrition</p>
           <h1>Every day is <br />fight camp<span>.</span></h1>
           <p className="camp-summary">
-            Log meals by photo, train at home and track your progress with {COACHES.length} AI fighter coaches. Start free.
+            Log meals by photo, train at home and track your progress with {COACHES.length} AI fighter coaches. Start in the browser or get the Android app on Google Play.
           </p>
           <AppCtas placement="hero" />
           <button type="button" className="camp-reel" ref={reelTriggerRef} onClick={onOpenReel}>

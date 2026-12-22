@@ -51,6 +51,18 @@ class PlansRepositoryTest {
     }
 
     @Test
+    fun `a 200 with no plan removes the cached current plan`() = runTest {
+        val (repository, api) = seedCurrentPlan()
+        api.returnEmptyCurrent = true
+
+        val result = repository.refreshCurrentPlan()
+
+        assertTrue(result is ApiResult.Success)
+        assertNull((result as ApiResult.Success).data)
+        assertNull(repository.currentPlan().first())
+    }
+
+    @Test
     fun `a dropped connection keeps the cached plan`() = runTest {
         val (repository, api) = seedCurrentPlan()
         api.currentThrowable = IOException("offline")
@@ -109,9 +121,11 @@ class PlansRepositoryTest {
         private val plan: TrainingPlanDto,
     ) : PlansApi {
         var currentThrowable: Throwable? = null
+        var returnEmptyCurrent: Boolean = false
 
         override suspend fun current(): PlanEnvelopeDto {
             currentThrowable?.let { throw it }
+            if (returnEmptyCurrent) return PlanEnvelopeDto(plan = null)
             return PlanEnvelopeDto(plan)
         }
 

@@ -251,10 +251,11 @@ export async function register(
     throw new AppError('CONFLICT', 'An account already exists for this email address');
   }
   const email = input.email.trim().toLowerCase();
-  // The email prefix is derived, not submitted, so it never passes through
-  // registerSchema - which makes it the one way a refused name could still
-  // land on an account (someone@ signing up as the slur before the @).
-  const displayName = safeDisplayName(input.displayName?.trim() || input.email.split('@')[0]!);
+  // A missing display name stays empty. Using the email prefix here used to
+  // greet people as "Hey, jane.doe" or "Hey, qa-j-desktop-1795". The prefix
+  // still goes through safeDisplayName when the client actually sends it.
+  const submittedName = input.displayName?.trim() ?? '';
+  const displayName = submittedName ? safeDisplayName(submittedName) : '';
   // With Firebase on, Firebase holds the password so the web can sign in too.
   // It is created first: a failure there leaves nothing behind here.
   const passwords = firebasePasswords();

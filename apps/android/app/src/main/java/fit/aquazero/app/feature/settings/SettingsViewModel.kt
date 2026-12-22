@@ -24,6 +24,7 @@ import fit.aquazero.app.core.sync.ConnectivityMonitor
 import fit.aquazero.app.core.sync.OutboxDrainCoordinator
 import fit.aquazero.app.core.ui.reminders.ReminderPrefsStore
 import fit.aquazero.app.core.ui.reminders.ReminderScheduler
+import fit.aquazero.app.core.ui.visibleProfileName
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -157,8 +158,7 @@ class SettingsViewModel @Inject constructor(
         accountRepository.user().collect { user ->
             _uiState.value = _uiState.value.copy(
                 email = user?.email.orEmpty(),
-                displayName = user?.displayName?.ifBlank { null }
-                    ?: user?.email?.substringBefore('@').orEmpty(),
+                displayName = visibleProfileName(user?.displayName, user?.email).orEmpty(),
                 memberSince = user?.createdAt.orEmpty(),
             )
         }

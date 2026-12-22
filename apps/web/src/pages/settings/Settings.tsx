@@ -33,6 +33,7 @@ import { TargetsNotSetCard, setupHref } from '../auth/SetupPrompt';
 import { AccountAccessSection } from './AccountAccessSection';
 import { ProfilePreferenceRows, ProfileSummaryCard } from './ProfileSections';
 import { toProfileInput } from './settingsLabels';
+import { visibleProfileName } from '../../lib/greetingName';
 import { useHashTarget } from './useHashTarget';
 
 const APP_VERSION = 'v1.0.0';
@@ -84,7 +85,7 @@ export default function Settings() {
   const profileUnavailable = isError && !profile;
   const playSubscription = hasActivePlaySubscription(entitlements);
 
-  const displayName = user?.displayName || user?.email?.split('@')[0] || 'AquaZeroFit member';
+  const displayName = visibleProfileName(user?.displayName, user?.email);
   const initial = displayName.charAt(0).toUpperCase();
 
   async function saveProfile(patch: Partial<ProfileInput>, successMessage: string) {
@@ -557,7 +558,7 @@ export default function Settings() {
             Sign Out
           </button>
           <div className="text-center space-y-1">
-            <p className="text-xs text-on-surface-variant/40">AquaZeroFit {APP_VERSION}</p>
+            <p className="text-xs text-on-surface-variant">AquaZeroFit {APP_VERSION}</p>
             {/*
               AGPL-3.0 §13: users interacting with this instance over a network must be
               offered its corresponding source. This link is a licence obligation, not a
@@ -588,7 +589,7 @@ export default function Settings() {
                 How to delete your account
               </button>
             </p>
-            <p className="text-[10px] text-on-surface-variant/40">
+            <p className="text-[10px] text-on-surface-variant">
               Free software under{' '}
               <a
                 href={`${SOURCE_CODE_URL}/blob/main/LICENSE`}
@@ -608,7 +609,7 @@ export default function Settings() {
                 Source code
               </a>
             </p>
-            <p className="text-[10px] text-on-surface-variant/40 max-w-xs mx-auto leading-relaxed">
+            <p className="text-[10px] text-on-surface-variant max-w-xs mx-auto leading-relaxed">
               {WELLNESS_DISCLAIMER}
             </p>
           </div>

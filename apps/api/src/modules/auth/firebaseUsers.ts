@@ -221,9 +221,7 @@ export function ensureUserFromFirebase(
     emailVerified: identity.emailVerified || config.isDev,
     role: 'user',
     tier: 'free',
-    displayName: safeDisplayName(
-      identity.name?.trim() || (email ? email.split('@')[0]! : 'Aqua member'),
-    ),
+    displayName: safeDisplayName(identity.name?.trim() || ''),
     firebaseUid: identity.uid,
     ...(isPasswordSignIn ? { firebasePassword: true } : {}),
     createdAt: now,

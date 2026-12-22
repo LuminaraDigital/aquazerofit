@@ -18,6 +18,7 @@ import { useTelegramMainAction } from '@/lib/useTelegramChrome';
 import { CalorieLead } from './CalorieLead';
 import { WaterCard } from './WaterCard';
 import { SuggestMealCard } from './SuggestMealCard';
+import { givenNameForGreeting, heyGreeting } from '@/lib/greetingName';
 import {
   asUser,
   asWorkoutSession,
@@ -67,7 +68,8 @@ export default function Dashboard() {
   const readinessQuery = useReadiness();
 
   const user = asUser(profileQuery.data);
-  const firstName = user?.displayName?.split(' ')[0] ?? '';
+  const firstName = givenNameForGreeting(user?.displayName, user?.email);
+  const greeting = heyGreeting(user?.displayName, user?.email);
   const daily = dailyQuery.data;
   const progress = progressQuery.data;
   const session = asWorkoutSession(workoutQuery.data);
@@ -114,7 +116,7 @@ export default function Dashboard() {
             {profileQuery.isLoading ? (
               <Skeleton className="h-8 w-40" />
             ) : (
-              `Hey${firstName ? `, ${firstName}` : ''}`
+              greeting
             )}
           </h1>
         </section>

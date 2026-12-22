@@ -22,6 +22,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { WellnessProfile } from '@aquazerofit/shared';
 
 const COMPLETE_PROFILE: WellnessProfile = {
@@ -100,10 +101,15 @@ const { default: App } = await import('../../App');
 await Promise.all([import('./Setup'), import('./FirstRun')]);
 
 function renderAt(path: string) {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+    <QueryClientProvider client={client}>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 }
 
@@ -118,6 +124,7 @@ describe('an account with no wellness profile', () => {
 
     expect(await screen.findByRole('heading', { name: /hey, sam/i })).toBeDefined();
     // Things that work with no measurements at all.
+    expect(screen.getByRole('link', { name: /log a meal/i })).toBeDefined();
     expect(screen.getByRole('link', { name: /browse workouts/i })).toBeDefined();
     expect(screen.getByRole('link', { name: /ask the coach/i })).toBeDefined();
     // The essentials form is offered, never imposed.
@@ -143,10 +150,12 @@ describe('an account with no wellness profile', () => {
 
     expect(await screen.findByRole('heading', { name: /daily targets/i })).toBeDefined();
     expect(screen.getByText(/not set up yet/i)).toBeDefined();
-    // The surface that would have shown numbers is not rendered at all, and no
-    // digits are printed anywhere in its place.
+    // Logging still works before targets exist; invented remaining-calorie
+    // numbers are still not shown.
+    expect(screen.getByRole('link', { name: /scan your meal/i })).toBeDefined();
+    expect(screen.getByRole('button', { name: /log a glass of water/i })).toBeDefined();
     expect(screen.queryByText('nutrition surface')).toBeNull();
-    expect(screen.queryByText(/\d/)).toBeNull();
+    expect(screen.queryByText(/kcal/i)).toBeNull();
   });
 
   it('keeps the bottom nav on a gated surface so it is not a dead end', async () => {

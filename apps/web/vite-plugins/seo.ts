@@ -148,7 +148,7 @@ function headBlock(route: MarketingRoute, cfg: SiteConfig): string {
  */
 function noscriptBlock(route: MarketingRoute, cfg: SiteConfig): string {
   const links = MARKETING_ROUTES.filter((r) => r.path !== route.path)
-    .map((r) => `<li><a href="${r.path}">${escapeHtml(r.title.split(' | ')[0].split(' — ')[0])}</a></li>`)
+    .map((r) => `<li><a href="${r.path}">${escapeHtml(r.title.split(' | ')[0].split(' - ')[0])}</a></li>`)
     .join('');
   const telegram = escapeHtml(
     `https://t.me/${cfg.telegramBotUsername}${
@@ -166,7 +166,7 @@ function noscriptBlock(route: MarketingRoute, cfg: SiteConfig): string {
     `      <h1>${escapeHtml(route.title.split(' | ')[0])}</h1>`,
     `      <p>${escapeHtml(route.summary)}</p>`,
     ...sections,
-    `      <p><a href="${telegram}">Open AquaZeroFit in Telegram</a> or <a href="/sign-in">use it in your browser</a>.</p>`,
+    `      <p><a href="/sign-in">Use AquaZeroFit in your browser</a>, <a href="/google-play">get it on Google Play</a>, or <a href="${telegram}">open it in Telegram</a>.</p>`,
     `      <nav><ul>${links}</ul></nav>`,
     '    </noscript>',
   ].join('\n');
@@ -186,7 +186,7 @@ function renderShell(shell: string, route: MarketingRoute, cfg: SiteConfig): str
 function renderRobots(cfg: SiteConfig): string {
   const disallow = NON_INDEXABLE_PREFIXES.map((p) => `Disallow: ${p}`).join('\n');
   return [
-    '# AquaZeroFit — the marketing pages are the crawlable surface.',
+    '# AquaZeroFit - the marketing pages are the crawlable surface.',
     '# The signed-in application below is not useful in search results and',
     '# competes with the marketing pages for the same queries.',
     'User-agent: *',

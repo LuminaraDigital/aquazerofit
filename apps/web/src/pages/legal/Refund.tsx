@@ -68,7 +68,7 @@ export default function RefundPage() {
         </P>
         <P>
           The{' '}
-          <Link to="/terms#credits" className="text-primary hover:text-secondary">
+          <Link to="/terms#credits" className="text-primary hover:text-secondary underline underline-offset-2">
             terms of use
           </Link>{' '}
           state the same rules.

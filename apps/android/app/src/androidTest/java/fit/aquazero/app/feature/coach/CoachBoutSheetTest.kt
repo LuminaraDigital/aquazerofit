@@ -1,11 +1,12 @@
 package fit.aquazero.app.feature.coach
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToKey
 import androidx.test.platform.app.InstrumentationRegistry
 import fit.aquazero.app.R
 import fit.aquazero.app.core.designsystem.AzfTheme
@@ -47,7 +48,11 @@ class CoachBoutSheetTest {
             }
         }
 
-        composeRule.onAllNodesWithText("REACH LEVEL", substring = true).assertCountAtLeastOne()
+        val locked = cards().first { it.showsRequirement }
+        val label = InstrumentationRegistry.getInstrumentation().targetContext
+            .getString(R.string.coach_unlock_label, locked.requiredLevel)
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToKey(locked.persona.id)
+        composeRule.onNode(hasText(locked.persona.name) and hasText(label)).assertIsDisplayed()
     }
 
     @Test
@@ -65,7 +70,8 @@ class CoachBoutSheetTest {
             }
         }
 
-        composeRule.onNodeWithText(first.persona.ringName.uppercase()).performClick()
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToKey(first.persona.id)
+        composeRule.onNodeWithText(first.persona.name).performClick()
 
         assertEquals(listOf(first.persona.id), selected)
     }
@@ -79,8 +85,4 @@ class CoachBoutSheetTest {
 
         composeRule.onNode(hasText(wording)).assertIsDisplayed()
     }
-}
-
-private fun androidx.compose.ui.test.SemanticsNodeInteractionCollection.assertCountAtLeastOne() {
-    check(fetchSemanticsNodes().isNotEmpty()) { "expected at least one matching node" }
 }

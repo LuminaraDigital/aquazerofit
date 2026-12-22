@@ -330,17 +330,7 @@ jobs:
         run: |
           set -euo pipefail
           apk=app/build/outputs/apk/release/app-release.apk
-          bytes=$(stat -c%s "$apk")
-          echo "Release APK: $((bytes / 1024)) KiB"
-          # The bundled ML Kit scanner put 20 MB of libbarhopper_v3.so in here.
-          # Unbundling it took the universal APK to ~5.9 MB; this ceiling is a
-          # tripwire for anything that large coming back in unnoticed.
-          limit=$((12 * 1024 * 1024))
-          if [ "$bytes" -gt "$limit" ]; then
-            echo "::error::APK is $((bytes / 1024)) KiB, over the $((limit / 1024)) KiB ceiling."
-            echo "::error::Check for a newly bundled native library."
-            exit 1
-          fi
+          python3 scripts/check-apk.py "$apk"
 
       # Hosted Linux runners have /dev/kvm, but the runner user cannot open it.
       # Without this rule the emulator falls back to software CPU emulation.

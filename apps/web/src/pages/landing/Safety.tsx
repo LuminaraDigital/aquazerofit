@@ -68,9 +68,9 @@ export default function SafetyPage() {
     <MarketingPage path="/safety">
       <PageHero
         crumb="Safety"
-        kicker="Release-gated invariants"
-        title="Built so the dangerous parts cannot happen"
-        lead="A wellness app can hurt someone in a handful of specific ways: by inventing a number, by proposing a target that starves them, by answering a medical question it has no business answering, or by leaking what it knows. Each mechanism lives in code rather than in a policy document."
+        kicker="Privacy & wellbeing"
+        title="Your health data. Your call."
+        lead="See what happens to your meal photos, how calorie targets are limited and which questions Aqua Coach leaves to healthcare professionals."
         secondary={{ to: '/aqua-coach', label: 'The coach’s guardrails' }}
         aside={<SafetyFirewallDiagram />}
       />

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * Observable-contract tests for the interactive 3D/data marketing scene
- * components: WCAG AA contrast across all 28 fighter themes, deterministic
+ * components: WCAG AA contrast across all 32 fighter themes, deterministic
  * meal trace arithmetic, immutable safety boundaries across coach personas,
  * accessible card flipping, multi-tag roster filtering, belt progression, and
  * safety floor / EXIF proofs.
@@ -50,7 +50,7 @@ describe('coachInkOnDark', () => {
     ['surfaceContainerLow (#161D1E)', [22, 29, 30]],
   ];
 
-  it('guarantees >= 4.5:1 WCAG AA contrast for every coach in the 28-fighter roster', () => {
+  it('guarantees >= 4.5:1 WCAG AA contrast for every coach in the 32-fighter roster', () => {
     for (const coach of COACHES) {
       const ink = coachInkOnDark(coach.colour);
       const rgb = hexToRgb(ink);
@@ -114,7 +114,7 @@ describe('CornerStage', () => {
     fireEvent.click(variantBtn);
     expect(variantBtn.getAttribute('aria-pressed')).toBe('true');
     const portrait = screen.getByAltText(/ogun celsus/i);
-    expect(portrait.getAttribute('src')).toBe('/coaches/ogun/variant.webp');
+    expect(portrait.getAttribute('src')).toBe('/coaches/ogun/variant-hd.webp');
   });
 });
 
@@ -155,7 +155,7 @@ describe('AkinCollectibleCard', () => {
 });
 
 describe('FighterLockerRoom', () => {
-  it('includes flagship strikers under Striking, expands all 28 fighters, and renders clean reactions', () => {
+  it('includes flagship strikers under Striking, expands all 32 fighters, and renders clean reactions', () => {
     const strikingIds = new Set(
       COACHES.filter((c) => coachCategories(c).has('striking')).map((c) => c.id),
     );
@@ -169,17 +169,17 @@ describe('FighterLockerRoom', () => {
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`reveal all ${COACHES.length}`, 'i') }));
     expect(screen.getByText(`Showing ${COACHES.length} of ${COACHES.length} fighters`)).toBeTruthy();
 
+    const reactions = within(screen.getByRole('group', { name: 'Reaction event' }));
     // Check every reaction tab interpolates cleanly without raw `{n}` or `{name}` tokens.
     for (const label of ['7-day rhythm', 'Rest day', 'Level up', 'Greeting']) {
-      fireEvent.click(screen.getByRole('button', { name: label }));
+      fireEvent.click(reactions.getByRole('button', { name: label }));
       const quote = container.querySelector('blockquote');
       expect(quote?.textContent).toBeTruthy();
       expect(quote?.textContent).not.toMatch(/\{n\}|\{name\}/);
     }
 
-    // Filter to Striking and pick King.
-    fireEvent.click(screen.getByRole('button', { name: 'Striking' }));
     const group = screen.getByRole('group', { name: /filter fighters/i });
+    fireEvent.click(within(group).getByRole('button', { name: 'Striking' }));
     expect(within(group).getByRole('button', { name: 'Striking' }).getAttribute('aria-pressed')).toBe('true');
   });
 });

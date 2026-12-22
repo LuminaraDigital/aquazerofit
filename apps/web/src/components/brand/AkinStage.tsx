@@ -15,12 +15,12 @@ const CYCLE_MS = 4200;
 const POSE_ORDER: AkinPose[] = [...AKIN_POSES];
 
 /**
- * Intrinsic size of every pose file (public/akin-{idle,guard,lift}.jpg).
+ * Intrinsic size of every pose file (public/coaches/akin/).
  * Declared so the frame reserves the right box before the first decode; the
  * Tailwind `frame` classes still decide the rendered size.
  */
-const POSE_W = 682;
-const POSE_H = 1024;
+const POSE_W = 1024;
+const POSE_H = 1536;
 
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;

@@ -34,7 +34,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -60,7 +59,7 @@ import fit.aquazero.app.core.ui.CoachRoster
 import fit.aquazero.app.core.ui.rememberToastSink
 
 /**
- * Character select: the bout sheet, nine fighters, one door.
+ * Character select: each fighter has a portrait and a coaching profile.
  *
  * Locked coaches are drawn, dimmed, with the requirement under them. There is
  * no price, no "unlock now", and no second currency anywhere on this screen —
@@ -207,8 +206,7 @@ fun CoachSelectContent(
 }
 
 /**
- * One line of the bout sheet: avatar, ring name, then "real name - status" as
- * a stat label. A locked coach is dimmed *and* carries a lock and its unlock
+ * The active label sits beside the portrait. A locked coach is dimmed *and* carries a lock and its unlock
  * level in words, so the state never rests on colour or opacity alone.
  */
 @Composable
@@ -252,73 +250,84 @@ private fun CoachBout(
                     onClick = onSelect,
                 )
                 .semantics(mergeDescendants = true) { contentDescription = description }
-                .padding(AzfSpacing.CardPadding),
+                .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The full-body art is the roster's character, so each bout shows
-            // it as a tall tile, the way a fight card shows its fighters.
             CoachPortrait(
                 persona = persona,
                 dimmed = !card.unlocked,
-                modifier = Modifier.size(width = 80.dp, height = 108.dp),
+                modifier = Modifier
+                    .fillMaxWidth(0.43f)
+                    .height(264.dp),
             )
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = AzfSpacing.Gutter),
+                    .padding(start = AzfSpacing.Gutter),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
+                if (card.active) {
+                    Text(
+                        text = stringResource(R.string.coach_select_active).uppercase(),
+                        style = StatLabel,
+                        color = LocalAzfExtended.current.primaryFixedDim,
+                    )
+                }
                 Text(
-                    text = persona.ringName.uppercase(),
+                    text = persona.name,
                     style = MaterialTheme.typography.headlineSmall,
-                    color = if (card.unlocked) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "${persona.name} · $status".uppercase(),
+                    text = persona.ringName.uppercase() + " · " + stringResource(persona.voiceWordRes).uppercase(),
                     style = StatLabel,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(persona.disciplineRes).substringBefore(" — "),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    text = stringResource(persona.taglineRes),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
                     text = stringResource(persona.domainRes),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 4.dp),
                 )
                 if (card.unlocked && card.bondXp > 0) {
                     Text(
                         text = stringResource(R.string.coach_bond, card.bondLevel, card.bondXp.toString()),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp),
                     )
                 }
-            }
-            if (card.unlocked) {
-                Text(
-                    text = when {
-                        switching -> stringResource(R.string.coach_select_switching)
-                        card.active -> stringResource(R.string.coach_select_open)
-                        else -> stringResource(R.string.coach_select_choose)
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    color = LocalAzfExtended.current.primaryFixedDim,
-                )
-            } else {
-                Icon(
-                    imageVector = Icons.Outlined.Lock,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp),
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    if (!card.unlocked) {
+                        Icon(
+                            imageVector = Icons.Outlined.Lock,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                    Text(
+                        text = when {
+                            !card.unlocked -> status
+                            switching -> stringResource(R.string.coach_select_switching)
+                            card.active -> stringResource(R.string.coach_select_open)
+                            else -> stringResource(R.string.coach_select_choose) + " · " + status
+                        },
+                        style = MaterialTheme.typography.labelLarge,
+                        color = LocalAzfExtended.current.primaryFixedDim,
+                    )
+                }
             }
         }
     }

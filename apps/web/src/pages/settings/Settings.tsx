@@ -33,6 +33,7 @@ import { TargetsNotSetCard, setupHref } from '../auth/SetupPrompt';
 import { AccountAccessSection } from './AccountAccessSection';
 import { ProfilePreferenceRows, ProfileSummaryCard } from './ProfileSections';
 import { toProfileInput } from './settingsLabels';
+import { visibleProfileName } from '../../lib/greetingName';
 import { useHashTarget } from './useHashTarget';
 
 const APP_VERSION = 'v1.0.0';
@@ -84,7 +85,7 @@ export default function Settings() {
   const profileUnavailable = isError && !profile;
   const playSubscription = hasActivePlaySubscription(entitlements);
 
-  const displayName = user?.displayName || user?.email?.split('@')[0] || 'AquaZeroFit member';
+  const displayName = visibleProfileName(user?.displayName, user?.email);
   const initial = displayName.charAt(0).toUpperCase();
 
   async function saveProfile(patch: Partial<ProfileInput>, successMessage: string) {

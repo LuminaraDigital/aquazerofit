@@ -1,23 +1,12 @@
-/**
- * AquaZeroFit marketing landing page, served in place at `/` for signed-out
- * browser visitors.
- *
- * Preserves the high-trust hero conversion anchor (Barlow Condensed scoreboard
- * headline, Telegram/Browser/Google Play CTAs, live Mifflin-St Jeor
- * TargetsLabel fitting cleanly above the fold) paired with a quiet 3D
- * architectural arena grid, an accessible native `<dialog>` 14s brand reel,
- * tactile 3D captures, interactive meal trace, 6-fighter Corner Stage, and the
- * 5-Belt Fight Record ladder.
- */
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AQUA_CHARACTER } from '@aquazerofit/shared';
+import './campaign.css';
 import { useSeo } from '../../lib/seo';
 import { AppCtas, Footer, TopBar } from './Chrome';
 import { prefersReducedMotion, useHashScroll } from './motion';
-import { TargetsLabel } from './TargetsLabel';
 import { CoachDemo, Gallery, Safety, Split, WaysIn } from './LandingSections';
-import { ArenaGridCanvas } from './scene/ArenaGridCanvas';
+import { COACHES, coachById } from '@aquazerofit/shared';
+import { TrainingDay } from './TrainingDay';
 
 function IntroReelDialog({
   open,
@@ -104,6 +93,14 @@ function IntroReelDialog({
   );
 }
 
+const featured = [
+  ['akin', 'workouts'],
+  ['rhys', 'progress'],
+  ['bjorn', 'dashboard'],
+  ['leon', 'workouts'],
+  ['jisu', 'nutrition'],
+].map(([id, screen]) => ({ coach: coachById(id)!, screen }));
+
 function Hero({
   onOpenReel,
   reelTriggerRef,
@@ -111,83 +108,47 @@ function Hero({
   onOpenReel: () => void;
   reelTriggerRef: React.RefObject<HTMLButtonElement>;
 }) {
+
+  const [selected, setSelected] = useState(0);
+  const { coach, screen } = featured[selected];
   return (
-    <section className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20">
-      <ArenaGridCanvas variant="hero" />
-
-      <div className="relative mx-auto grid max-w-[1240px] items-start gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
-        <div className="min-w-0 lg:pt-4">
-          <h1 className="font-heading font-semibold text-on-surface">
-            <span className="flex items-center gap-2.5 font-body text-[15px] font-normal text-on-surface-variant">
-              <img
-                src={AQUA_CHARACTER.characterUrl}
-                alt=""
-                width={682}
-                height={1024}
-                loading="eager"
-                decoding="async"
-                className="h-8 w-8 rounded-full border border-primary/40 bg-black object-cover object-top"
-              />
-              <span>
-                <span className="font-semibold text-on-surface">AquaZeroFit</span> · food,
-                training, coaching
-              </span>{' '}
-            </span>
-            <span className="mt-5 block text-[clamp(2.85rem,1.9rem+5.8vw,7rem)] leading-[0.9] tracking-[-0.025em]">
-              Your day,{' '}
-              <br />
-              <span className="text-primary">measured.</span>
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-[30em] text-[17px] leading-relaxed text-on-surface-variant [text-wrap:pretty] sm:text-[19px]">
-            Photograph a meal and see it counted. Your calorie, macro and water targets come from
-            a published formula you can check yourself, right here. Home training fits your
-            equipment, and your fighter coach answers from what you actually logged.
+    <section className="camp" aria-label="AquaZeroFit training and nutrition">
+      <div className="camp-cover">
+        <div className="camp-intro">
+          <p className="camp-kicker">MMA-inspired fitness &amp; nutrition</p>
+          <h1>Every day is <br />fight camp<span>.</span></h1>
+          <p className="camp-summary">
+            Log meals by photo, train at home and track your progress with {COACHES.length} AI fighter coaches. Start in the browser or get the Android app on Google Play.
           </p>
-
-          <div className="mt-8">
-            <AppCtas
-              placement="hero"
-              note={
-                <p className="-mt-1 max-w-[34em] text-[13.5px] leading-relaxed text-on-surface-variant">
-                  Start in the browser, or install the Android app from Google Play. The same
-                  account also opens in Telegram.
-                </p>
-              }
-            />
-          </div>
-
-          <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-outline-variant/60 pt-3 text-[14px] text-on-surface-variant">
-            <li className="py-2">Free to start</li>
-            <li className="py-2">28 fighter coaches</li>
-            <li className="py-2">Open source, AGPL v3</li>
-            <li>
-              <button
-                ref={reelTriggerRef}
-                type="button"
-                onClick={onOpenReel}
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-primary transition-colors hover:text-on-surface"
-              >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  play_circle
-                </span>
-                14s reel
-              </button>
-            </li>
-            <li>
-              <Link
-                to="/sign-in"
-                className="inline-flex min-h-[44px] items-center font-semibold text-on-surface underline decoration-outline underline-offset-4 transition-colors duration-150 hover:decoration-primary"
-              >
-                Sign in
-              </Link>
-            </li>
-          </ul>
+          <AppCtas placement="hero" />
+          <button type="button" className="camp-reel" ref={reelTriggerRef} onClick={onOpenReel}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+            </svg>
+            Watch 14s reel
+          </button>
         </div>
-
-        <div className="min-w-0">
-          <TargetsLabel />
+        <div className="camp-photo" data-fighter={coach.id}>
+          <div className="camp-disc" />
+          <img className="camp-athlete" src={coach.id === 'akin' ? '/campaign/akin.webp' : '/coaches/' + coach.id + '/portrait-hd.webp'} alt={coach.name} />
+          <img className="camp-phone" src={'/screenshots/' + screen + '@2x.webp'}
+            width="780" height="1688" alt={'AquaZeroFit Android app, ' + screen + ' screen'} />
+        </div>
+      </div>
+      <div className="camp-switch">
+        <div className="camp-choices" role="group" aria-label="Featured AI coaches">
+          {featured.map(({ coach: item }, i) => (
+            <button key={item.id} aria-label={item.name} type="button" aria-pressed={selected === i}
+              onClick={() => setSelected(i)} aria-controls="camp-drill">
+              <span className="camp-face"><img src={item.art.avatar} alt="" /></span>
+              <span>{item.name.split(' ')[0]}<small>{item.discipline.split(/ · | [-—] /)[0]}</small></span>
+            </button>
+          ))}
+        </div>
+        <div className="camp-drill" id="camp-drill" aria-live="polite">
+          <p><strong>{coach.name} “{coach.ringName}”</strong> {coach.tagline}</p>
+          <Link to="/aqua-coach#roster">Explore fighter coaches ↗</Link>
         </div>
       </div>
     </section>
@@ -206,7 +167,7 @@ export default function Landing() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-surface text-on-surface">
+    <div className="campaign relative min-h-screen overflow-x-clip bg-surface text-on-surface">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
@@ -219,9 +180,11 @@ export default function Landing() {
       <main id="main">
         <Hero onOpenReel={() => setReelOpen(true)} reelTriggerRef={reelTriggerRef} />
 
+
         <div className="mx-auto max-w-[1240px] space-y-[clamp(5rem,3.5rem+5.5vw,8.5rem)] px-5 pb-[clamp(5rem,3.5rem+5.5vw,7.5rem)] sm:px-8">
           <Gallery />
           <Split />
+          <TrainingDay />
           <CoachDemo />
           <Safety />
           <WaysIn />

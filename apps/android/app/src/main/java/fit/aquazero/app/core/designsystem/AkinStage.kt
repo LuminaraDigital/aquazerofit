@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import fit.aquazero.app.R
 
-/** Akin's three poses (brand assets in `assets/brand/`). */
+/** Akin's three poses (brand assets in `assets/coaches/akin/`). */
 enum class AkinPose(val assetPath: String) {
     Idle(BrandAssets.AKIN_IDLE),
     Guard(BrandAssets.AKIN_GUARD),

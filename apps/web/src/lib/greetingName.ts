@@ -29,3 +29,22 @@ export function heyGreeting(
   const given = givenNameForGreeting(displayName, email);
   return given ? `Hey, ${given}` : 'Hey there';
 }
+
+/** Fallback label on profile surfaces when no real name is available. */
+export const FALLBACK_PROFILE_NAME = 'AquaZeroFit member';
+
+/**
+ * Name shown on profile surfaces (the Settings header). Empty names and
+ * generated email-prefix names fall back to the generic label. A real name
+ * is kept in full, including a short alphabetic name that happens to match
+ * the email local-part (for example Ada / ada@).
+ */
+export function visibleProfileName(
+  displayName: string | null | undefined,
+  email: string | null | undefined,
+  fallback = FALLBACK_PROFILE_NAME,
+): string {
+  const name = displayName?.trim() ?? '';
+  if (!givenNameForGreeting(displayName, email)) return fallback;
+  return name;
+}

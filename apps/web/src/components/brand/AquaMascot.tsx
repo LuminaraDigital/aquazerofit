@@ -23,9 +23,9 @@ const CROP_CLASS: Record<MascotCrop, string> = {
   full: 'object-contain object-bottom',
 };
 
-/** Intrinsic size of every pose file (public/akin-*.jpg). */
-const POSE_W = 682;
-const POSE_H = 1024;
+/** Intrinsic size of every pose file (public/coaches/akin/). */
+const POSE_W = 1024;
+const POSE_H = 1536;
 
 function poseUrl(pose: AkinPose = 'idle'): string {
   return AQUA_CHARACTER.poses[pose].url;
@@ -64,7 +64,7 @@ export function AquaMascot({
   // therefore free: an in-viewport instance is still fetched immediately.
   return (
     <img
-      src={poseUrl(pose)}
+      src={frame === 'face' && pose === 'idle' ? '/coaches/akin/avatar.webp' : poseUrl(pose)}
       alt={decorative ? '' : label}
       aria-hidden={decorative || undefined}
       width={POSE_W}

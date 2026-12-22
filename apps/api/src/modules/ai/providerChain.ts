@@ -519,8 +519,9 @@ export async function* walkChain<T>(
   const remainingMs = (): number => deadlineAt - Date.now();
   let realProviderInPlay = false;
 
-  for (const [index, provider] of PROVIDERS.entries()) {
-    // Order is the PROVIDERS list: Groq, OpenAI, Gemini, NVIDIA, then Ollama
+  const providers = providersFor(call);
+  for (const [index, provider] of providers.entries()) {
+    // Photo requests prefer NVIDIA. Ollama is available
     // only when OLLAMA_BASE_URL is set. An unconfigured localhost probe is not
     // in the chain. The offline engine is the caller's last resort, not a hop.
     if (!isConfigured(provider)) continue;
@@ -562,8 +563,14 @@ export async function* walkChain<T>(
   return { realProviderInPlay, deadlineExceeded: remainingMs() < MIN_ATTEMPT_MS };
 }
 
+const photoProviders = [...PROVIDERS].sort((a, b) => Number(b.name === 'nvidia') - Number(a.name === 'nvidia'));
+
+function providersFor(call: ChainCall) {
+  return call.hasImages ? photoProviders : PROVIDERS;
+}
+
 function laterProviderCanRun(call: ChainCall, index: number): boolean {
-  return PROVIDERS.slice(index + 1).some(
+  return providersFor(call).slice(index + 1).some(
     (next) => isConfigured(next) && (!call.hasImages || next.supportsVision) && !circuitIsOpen(next.name),
   );
 }

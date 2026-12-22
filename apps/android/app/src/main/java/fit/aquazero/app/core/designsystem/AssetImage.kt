@@ -8,7 +8,7 @@ import coil3.compose.AsyncImage
 
 /**
  * Bundled-asset image loader. Brand art ships in `assets/` (e.g.
- * `brand/akin-idle.jpg`, `coaches/akin/portrait.webp`) and loads through
+ * `coaches/akin/portrait.webp`, `coaches/akin/portrait.webp`) and loads through
  * Coil's `file:///android_asset/` scheme. No network, and no disk cache.
  */
 @Composable
@@ -30,9 +30,9 @@ fun AssetImage(
 
 /** Well-known bundled asset paths. */
 object BrandAssets {
-    const val AKIN_IDLE = "brand/akin-idle.jpg"
-    const val AKIN_GUARD = "brand/akin-guard.jpg"
-    const val AKIN_LIFT = "brand/akin-lift.jpg"
+    const val AKIN_IDLE = "coaches/akin/portrait.webp"
+    const val AKIN_GUARD = "coaches/akin/guard.webp"
+    const val AKIN_LIFT = "coaches/akin/lift.webp"
     const val LOGO = "brand/logo.png"
 
     /**

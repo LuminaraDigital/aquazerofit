@@ -1,0 +1,18 @@
+<resources>
+    <string name="coach_rhys_tagline">Keep it simple enough for a busy Tuesday.</string>
+    <string name="coach_rhys_discipline">Boxing · MMA — Brisbane, Australia</string>
+    <string name="coach_rhys_domain">Practical meal prep &amp; short workouts</string>
+    <string name="coach_rhys_voice">Wry</string>
+    <string name="coach_bjorn_tagline">Build a base you can come back to.</string>
+    <string name="coach_bjorn_discipline">Greco-Roman wrestling — Bergen, Norway</string>
+    <string name="coach_bjorn_domain">Strength foundations &amp; recovery</string>
+    <string name="coach_bjorn_voice">Steady</string>
+    <string name="coach_leon_tagline">Change the rhythm. See what clicks.</string>
+    <string name="coach_leon_discipline">Sanda · Kickboxing — Singapore</string>
+    <string name="coach_leon_domain">Footwork, coordination &amp; habit experiments</string>
+    <string name="coach_leon_voice">Curious</string>
+    <string name="coach_jisu_tagline">Find your balance before the next kick.</string>
+    <string name="coach_jisu_discipline">Taekwondo · Hapkido — Korea</string>
+    <string name="coach_jisu_domain">Balance, mobility &amp; mindful routines</string>
+    <string name="coach_jisu_voice">Reflective</string>
+</resources>

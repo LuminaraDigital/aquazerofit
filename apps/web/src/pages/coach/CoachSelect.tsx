@@ -186,7 +186,7 @@ export default function CoachSelect() {
                     <div className="corner-profile">
                       <p className="corner-alias font-heading">{coach.ringName}</p>
                       <h2 className="font-heading">{coach.name}</h2>
-                      <p className="corner-style">{coach.discipline.split(' — ')[0]}</p>
+                      <p className="corner-style">{coach.discipline.split(/ [-—] /)[0]}</p>
                       <p className="corner-voice">
                         <strong>{coach.voiceWord}</strong> “{coach.tagline}”
                       </p>

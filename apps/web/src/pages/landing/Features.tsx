@@ -304,10 +304,10 @@ export default function FeaturesPage() {
 
                 <Spec
                   rows={[
-                    ['Calorie floor — female', `${KCAL_FLOOR.female.toLocaleString()} kcal`],
-                    ['Calorie floor — male', `${KCAL_FLOOR.male.toLocaleString()} kcal`],
+                    ['Calorie floor - female', `${KCAL_FLOOR.female.toLocaleString()} kcal`],
+                    ['Calorie floor - male', `${KCAL_FLOOR.male.toLocaleString()} kcal`],
                     [
-                      'Calorie floor — unspecified',
+                      'Calorie floor - unspecified',
                       `${KCAL_FLOOR.unspecified.toLocaleString()} kcal`,
                     ],
                   ]}

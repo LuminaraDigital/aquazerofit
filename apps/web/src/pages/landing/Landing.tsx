@@ -142,7 +142,7 @@ function Hero({
             <button key={item.id} aria-label={item.name} type="button" aria-pressed={selected === i}
               onClick={() => setSelected(i)} aria-controls="camp-drill">
               <span className="camp-face"><img src={item.art.avatar} alt="" /></span>
-              <span>{item.name.split(' ')[0]}<small>{item.discipline.split(/ · | — /)[0]}</small></span>
+              <span>{item.name.split(' ')[0]}<small>{item.discipline.split(/ · | [-—] /)[0]}</small></span>
             </button>
           ))}
         </div>

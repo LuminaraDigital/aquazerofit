@@ -14,6 +14,7 @@ function env(fetchImpl: (request: Request) => Promise<Response> | Response) {
 }
 
 test('known app routes and unknown paths', () => {
+  assert.equal(isAppRoute('/white-paper'), true);
   assert.equal(isAppRoute('/features'), true);
   assert.equal(isAppRoute('/features/'), true);
   assert.equal(isAppRoute('/coach'), true);

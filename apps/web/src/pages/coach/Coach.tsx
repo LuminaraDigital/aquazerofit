@@ -510,7 +510,7 @@ export default function Coach() {
 
       {/* persistent wellness disclaimer (AQF-11) - sits below the sticky header,
           not competing with it for the same top-0 slot */}
-      <div className="sticky top-[65px] z-30 bg-surface/90 px-container-margin py-2 backdrop-blur-md">
+      <div className="sticky top-[calc(69px+var(--azf-header-safe-top,0px))] z-30 bg-surface px-container-margin py-2 backdrop-blur-md">
         <div className="flex items-center gap-3 rounded-card border border-outline-variant bg-surface-container-low/60 p-3">
           <span className="material-symbols-outlined text-[20px] text-tertiary-container" aria-hidden="true">
             info

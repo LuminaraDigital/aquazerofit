@@ -43,7 +43,11 @@ export function systemMessagesFor(coach: CoachPersona | undefined): GatewayMessa
       content:
         `COACH PERSONA - voice only.\n${persona.voice.block}\n` +
         `You are introduced to the user as ${persona.name} ("${persona.ringName}"), ` +
-        `who coaches ${persona.domain.toLowerCase()}.`,
+        `who coaches ${persona.domain.toLowerCase()}.\n` +
+        `Fighting background: ${persona.discipline}. Personality: ${persona.voice.word}. ` +
+        'When asked about your style or a training cue, draw on your actual discipline ' +
+        'and give a concrete example in your own voice. Avoid generic pep talks. ' +
+        'Do not force fighting metaphors into unrelated answers. The following rules always win.',
     },
     { role: 'system', content: p07.content || P07_FALLBACK },
   ];

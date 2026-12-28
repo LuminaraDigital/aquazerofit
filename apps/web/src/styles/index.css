@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Material Symbols Outlined 0.51.0, Apache 2.0. Keep icon names off the first paint. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('/fonts/material-symbols-outlined.woff2') format('woff2');
+  font-display: block;
+  font-weight: 100 700;
+}
+
 /* Metric-matched stand-in for Barlow Condensed while the web font loads.
    The fonts load asynchronously, and a full-width fallback wrapped sub-page
    headlines onto extra lines, then shifted the page when Barlow arrived
@@ -232,7 +240,7 @@ html.tg-active .min-h-screen {
   /* Sticky chrome over scrolling content: high opacity + crisp blur so
      underlying headings and FABs never bleed through nav controls. */
   .glass-blur {
-    background: rgb(var(--azf-surface) / 0.94);
+    background: rgb(var(--azf-surface));
     backdrop-filter: blur(20px) saturate(135%);
     -webkit-backdrop-filter: blur(20px) saturate(135%);
   }
@@ -264,6 +272,21 @@ html.tg-active .min-h-screen {
   }
 
   .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    font-feature-settings: 'liga';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    overflow: hidden;
+    direction: ltr;
     font-variation-settings:
       'FILL' 0,
       'wght' 400,

@@ -351,6 +351,10 @@ async function postCompletion(
     ...(stream ? { stream: true } : {}),
   };
   if (opts.json) body.response_format = { type: 'json_object' };
+  // Keep the small chat budget available for visible output.
+  if (task === 'chatFast' && provider.name === 'nvidia' && model === 'nvidia/nemotron-3.5-super-vl-120b-a12b') {
+    body.chat_template_kwargs = { enable_thinking: false };
+  }
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (key) headers.Authorization = `Bearer ${key}`;
   const res = await fetch(`${baseUrl}/chat/completions`, {
@@ -429,12 +433,15 @@ export async function* openProviderStream(
     if (!res.body) throw new ProviderError(`${provider.name} returned empty response body`, true);
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
+    let pending = '';
+    let visible = false;
     for (;;) {
       const { done, value } = await reader.read();
-      if (done) return;
-      for (const line of decoder.decode(value, { stream: true }).split('\n')) {
-        if (!line.startsWith('data: ')) continue;
-        const data = line.slice(6).trim();
+      const lines = (pending + decoder.decode(value, { stream: !done })).split('\n');
+      pending = done ? '' : lines.pop()!;
+      for (const line of lines) {
+        if (!line.startsWith('data:')) continue;
+        const data = line.slice(5).trim();
         if (data === '[DONE]') continue;
         let token: unknown;
         try {
@@ -442,9 +449,13 @@ export async function* openProviderStream(
         } catch {
           continue;
         }
-        if (typeof token === 'string' && token.length > 0) yield token;
+        if (typeof token !== 'string' || !token || (!visible && !token.trim())) continue;
+        visible = true;
+        yield token;
       }
+      if (done) break;
     }
+    if (!visible) throw new ProviderError(`${provider.name} returned an empty stream`, true);
   } finally {
     clearTimeout(timer);
   }

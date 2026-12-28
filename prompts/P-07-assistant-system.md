@@ -1,6 +1,6 @@
 # P-07 - Assistant System Prompt ("Aqua Coach")
 
-- Version: 1.0.5
+- Version: 1.0.6
 - Lane: chatFast (Fast)
 - Owner: AI/ML Engineering
 

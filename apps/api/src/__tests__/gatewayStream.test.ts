@@ -118,6 +118,23 @@ async function drain(iterator: AsyncGenerator<string, GatewayResult>): Promise<{
 }
 
 describe('stream from a real provider', () => {
+  it('assembles a split SSE line even when the last line ends at EOF', async () => {
+    process.env.GROQ_API_KEY = 'test-key';
+    const line = delta('Footwork').trimEnd();
+    stubFetch(() => sse([line.slice(0, 10), line.slice(10)]));
+    expect((await drain(stream('chatFast', MESSAGES))).result.text).toBe('Footwork');
+  });
+
+  it('never bills an empty stream and requests direct Nemotron chat replies', async () => {
+    process.env.NVIDIA_API_KEY = 'test-key';
+    const { calls } = stubFetch(() => sse([delta('  '), 'data: [DONE]\n\n']));
+    const { result } = await drain(stream('chatFast', MESSAGES));
+    expect(result.meta.degraded).toBe(true);
+    expect(result.meta.provider).toBe('mock');
+    expect(result.text.trim()).not.toBe('');
+    expect(calls[0]!.body.chat_template_kwargs).toEqual({ enable_thinking: false });
+  });
+
   it('yields each delta in order and returns the joined text as an undegraded answer', async () => {
     process.env.GROQ_API_KEY = 'test-key';
     const { calls } = stubFetch(() => sse([delta('Hel'), `${delta('lo')}data: [DONE]\n\n`]));

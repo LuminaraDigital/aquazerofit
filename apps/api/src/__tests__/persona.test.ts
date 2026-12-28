@@ -26,6 +26,18 @@ describe('persona layering', () => {
     expect(messages[1]!.content).toBe(p07.content);
   });
 
+  it('grounds every coach in their own fighting style and personality', () => {
+    const voices = new Set<string>();
+    for (const coach of COACHES) {
+      const [voice] = systemMessagesFor(coach);
+      expect(voice!.content).toContain(coach.discipline);
+      expect(voice!.content).toContain(coach.voice.word);
+      expect(voice!.content).toContain(coach.voice.block);
+      voices.add(coach.voice.block);
+    }
+    expect(voices.size).toBe(COACHES.length);
+  });
+
   it('states in the prompt itself that the rules override the voice', () => {
     for (const coach of COACHES) {
       const [voice] = systemMessagesFor(coach);

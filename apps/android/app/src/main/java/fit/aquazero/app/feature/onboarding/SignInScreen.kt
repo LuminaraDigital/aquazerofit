@@ -67,6 +67,7 @@ import javax.inject.Inject
 data class SignInMessages(
     val generic: String,
     val offline: String,
+    val serverTrouble: String,
     val challengeUnavailable: String,
     val challengeFailed: String,
     val challengeCancelled: String,
@@ -80,7 +81,7 @@ data class SignInMessages(
  * `packages/shared/src/schemas.ts`.
  *
  * Duplicated rather than derived because the Android app does not consume the
- * shared package — so when that schema changes, this changes with it, and
+ * shared package, so when that schema changes, this changes with it, and
  * `PasswordPolicyTest` is what catches the day it does not.
  */
 private const val MIN_PASSWORD_LENGTH = 12
@@ -101,7 +102,7 @@ data class SignInUiState(
     val challengeAction: String? = null,
     /**
      * True once a reset mail has been requested. Shown for any well-formed
-     * address, whether or not an account exists — the screen must not become
+     * address, whether or not an account exists, the screen must not become
      * an oracle for which emails are registered.
      */
     val resetSent: Boolean = false,
@@ -112,7 +113,7 @@ data class SignInUiState(
      *
      * They did not: this asked for 8 characters and never checked for a
      * lowercase letter, while the server asked for 12 and did. So `PASSWORD1`
-     * ticked every box on screen, enabled Register, and came back a 400 —
+     * ticked every box on screen, enabled Register, and came back a 400,
      * with the checklist still showing all-green, which reads as the server
      * being broken rather than the password being short. A client rule that
      * is looser than the server's is not a convenience, it is a dead end the
@@ -201,7 +202,7 @@ class SignInViewModel @Inject constructor(
      *
      * Bot-gated exactly like registration, so it takes the same detour. An
      * Android-only user who forgets their password previously had no route at
-     * all — the repository method and the `password-reset` action name both
+     * all, the repository method and the `password-reset` action name both
      * already existed, with nothing calling them.
      */
     fun requestPasswordReset(messages: SignInMessages) {
@@ -335,14 +336,8 @@ class SignInViewModel @Inject constructor(
     private fun finish(result: ApiResult<*>, messages: SignInMessages) {
         when (result) {
             is ApiResult.Success -> _state.update { it.copy(loading = false) }
-            is ApiResult.Failure.Api -> _state.update {
-                it.copy(loading = false, submitError = result.message.ifBlank { messages.generic })
-            }
-            is ApiResult.Failure.Network -> _state.update {
-                it.copy(loading = false, submitError = messages.offline)
-            }
-            is ApiResult.Failure.Malformed -> _state.update {
-                it.copy(loading = false, submitError = messages.generic)
+            is ApiResult.Failure -> _state.update {
+                it.copy(loading = false, submitError = authFailureMessage(result, messages))
             }
         }
     }
@@ -355,7 +350,7 @@ class SignInViewModel @Inject constructor(
 /**
  * Sign-in / registration with live validation, a password-rules checklist in
  * register mode, and API error display. Auth success is observed by the nav
- * shell via the session state — no explicit navigation call needed here.
+ * shell via the session state, no explicit navigation call needed here.
  */
 @Composable
 fun SignInScreen(
@@ -372,6 +367,7 @@ fun SignInScreen(
     val messages = SignInMessages(
         generic = stringResource(R.string.signin_error_generic),
         offline = stringResource(R.string.signin_error_offline),
+        serverTrouble = stringResource(R.string.signin_error_server),
         challengeUnavailable = stringResource(R.string.captcha_error_unavailable),
         challengeFailed = stringResource(R.string.captcha_error_failed),
         challengeCancelled = stringResource(R.string.captcha_error_cancelled),
@@ -393,7 +389,7 @@ fun SignInScreen(
 
     if (state.resetSent) {
         // Deliberately says "if that address has an account" rather than
-        // confirming one exists — see SignInViewModel.sendResetMail.
+        // confirming one exists, see SignInViewModel.sendResetMail.
         AlertDialog(
             onDismissRequest = viewModel::dismissResetSent,
             title = { Text(text = stringResource(R.string.signin_reset_sent_title)) },

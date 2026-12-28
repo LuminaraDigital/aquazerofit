@@ -16,7 +16,7 @@ import java.io.IOException
  * all: `AuthApi.requestPasswordReset`, `AuthRepository.requestPasswordReset`
  * and [CAPTCHA_ACTION_PASSWORD_RESET] all existed with nothing calling them.
  * These tests pin the two things that make the new entry point safe rather
- * than merely present — it is gated like registration, and it is audited
+ * than merely present, it is gated like registration, and it is audited
  * under its own action name.
  */
 class PasswordResetFlowTest {
@@ -28,6 +28,7 @@ class PasswordResetFlowTest {
     private val messages = SignInMessages(
         generic = "generic",
         offline = "offline",
+        serverTrouble = "server-trouble",
         challengeUnavailable = "unavailable",
         challengeFailed = "failed",
         challengeCancelled = "cancelled",
@@ -53,7 +54,7 @@ class PasswordResetFlowTest {
     fun `an unreachable captcha gate aborts rather than requesting anyway`() {
         // Fail closed, matching registration: /auth/captcha and
         // /auth/password-reset/request are the same host, so a lookup that
-        // failed almost certainly means a request that would fail too — and
+        // failed almost certainly means a request that would fail too, and
         // submitting anyway trades a plain "check your connection" for the
         // server's VALIDATION_FAILED.
         assertEquals(

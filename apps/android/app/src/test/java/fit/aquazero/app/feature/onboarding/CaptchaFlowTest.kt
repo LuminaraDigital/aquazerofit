@@ -24,6 +24,7 @@ class CaptchaFlowTest {
     private val messages = SignInMessages(
         generic = "generic",
         offline = "offline",
+        serverTrouble = "server-trouble",
         challengeUnavailable = "unavailable",
         challengeFailed = "failed",
         challengeCancelled = "cancelled",
